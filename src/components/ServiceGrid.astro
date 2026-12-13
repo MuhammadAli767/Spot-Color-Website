@@ -1,0 +1,11 @@
+---
+import { services } from '../data/site.js';
+---
+<div class="service-grid">
+  {services.map(service => (
+    <a class="service-card" href={`/services/${service.slug}/`}>
+      <img src={`/media/${service.image}.webp`} alt="" width="360" height="240" loading="lazy" decoding="async" />
+      <div class="service-card-copy"><h3>{service.name}</h3><p>{service.summary}</p><span class="text-link">Explore service <span aria-hidden="true">↗</span></span></div>
+    </a>
+  ))}
+</div>

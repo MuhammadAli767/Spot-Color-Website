@@ -1,0 +1,10 @@
+---
+const { title, artwork, subtitle, showTitle = false } = Astro.props;
+---
+<section class:list={['banner', { 'banner-plain': !artwork, 'banner-captioned': showTitle }]} aria-labelledby="page-title">
+  {artwork && <img class="banner-image" src={`/media/banner-${artwork}.webp`} alt="" fetchpriority="high" decoding="async" />}
+  <div class:list={['wrap', { 'visually-hidden': artwork && !showTitle }]}>
+    <h1 id="page-title">{title}</h1>
+    {subtitle && <p>{subtitle}</p>}
+  </div>
+</section>

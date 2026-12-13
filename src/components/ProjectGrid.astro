@@ -1,0 +1,39 @@
+---
+const { items, featured = false } = Astro.props;
+---
+<div class:list={['project-grid', { 'project-grid-featured': featured }]} data-project-grid>
+  {items.map(project => (
+    <article class="project-card" data-category={project.category}>
+      <a class="project-link" href={`/media/project-${project.slug}.webp`} data-project-link>
+        <div class="project-media"><img src={`/media/project-${project.slug}.webp`} width="600" height="420" alt="" loading="lazy" decoding="async" /></div>
+        <div class="project-caption"><div><p>{project.category}</p><h3>{project.title}</h3></div><span class="project-arrow" aria-hidden="true">↗</span></div>
+      </a>
+    </article>
+  ))}
+</div>
+<dialog class="project-dialog" aria-label="Project image" data-project-dialog>
+  <form method="dialog"><button type="submit" class="button button-white" aria-label="Close project image">Close ×</button></form>
+  <img alt="" />
+  <p></p>
+</dialog>
+<script>
+  const dialog = document.querySelector('[data-project-dialog]');
+  if (dialog instanceof HTMLDialogElement && typeof dialog.showModal === 'function') {
+    const image = dialog.querySelector('img');
+    const caption = dialog.querySelector('p');
+    document.querySelectorAll('[data-project-link]').forEach(link => {
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const title = link.querySelector('h3').textContent;
+        image.src = link.href;
+        image.alt = title;
+        caption.textContent = title;
+        dialog.showModal();
+      });
+    });
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>

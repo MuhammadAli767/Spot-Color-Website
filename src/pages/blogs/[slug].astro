@@ -1,0 +1,20 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Banner from '../../components/Banner.astro';
+import QuoteBand from '../../components/QuoteBand.astro';
+import { posts } from '../../data/work.js';
+
+export function getStaticPaths() {
+  return posts.map(post => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+---
+<SiteLayout title={post.title} description={post.summary}>
+  <Banner title={post.title} subtitle={post.summary} />
+  <nav class="wrap breadcrumbs" aria-label="Breadcrumb"><a href="/blogs/">All Guides</a><span aria-hidden="true">/</span><span aria-current="page">{post.category}</span></nav>
+  <article class="section"><div class="wrap prose">
+    {post.sections.map(([heading, body]) => <section><h2>{heading}</h2><p>{body}</p></section>)}
+    <a class="text-link" href="/blogs/">Back to All Guides <span aria-hidden="true">↗</span></a>
+  </div></article>
+  <QuoteBand />
+</SiteLayout>

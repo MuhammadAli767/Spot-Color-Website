@@ -1,0 +1,43 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Banner from '../components/Banner.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import QuoteBand from '../components/QuoteBand.astro';
+import { projects } from '../data/work.js';
+
+const categories = [...new Set(projects.map(project => project.category))];
+---
+<SiteLayout title="Portfolio" description="See selected Spotcolor projects in Dubai including exhibition displays, print, signage, vehicle graphics, and brand identity.">
+  <Banner title="Portfolio" artwork="portfolio" />
+  <section class="section section-muted"><div class="wrap">
+    <div class="section-heading"><h2>Selected Work</h2></div>
+    <div class="filters" aria-label="Filter portfolio" hidden data-project-filters>
+      <button type="button" data-filter="" aria-pressed="true">All Projects</button>
+      {categories.map(category => <button type="button" data-filter={category} aria-pressed="false">{category}</button>)}
+    </div>
+    <p class="visually-hidden" role="status" data-project-status></p>
+    <ProjectGrid items={projects} featured />
+  </div></section>
+  <QuoteBand />
+</SiteLayout>
+<script>
+  const filters = document.querySelector('[data-project-filters]');
+  const buttons = filters.querySelectorAll('button[data-filter]');
+  const grid = document.querySelector('[data-project-grid]');
+  const projects = grid.querySelectorAll('article');
+  const status = document.querySelector('[data-project-status]');
+  filters.hidden = false;
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      grid.toggleAttribute('data-filtered', Boolean(button.dataset.filter));
+      for (const filter of buttons) filter.setAttribute('aria-pressed', String(filter === button));
+      let count = 0;
+      for (const project of projects) {
+        project.hidden = Boolean(button.dataset.filter && project.dataset.category !== button.dataset.filter);
+        if (!project.hidden) count++;
+      }
+      status.textContent = `${count} ${count === 1 ? 'project' : 'projects'} shown`;
+    });
+  }
+</script>

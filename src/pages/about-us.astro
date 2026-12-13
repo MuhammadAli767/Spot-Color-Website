@@ -1,0 +1,21 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Banner from '../components/Banner.astro';
+import Reasons from '../components/Reasons.astro';
+import QuoteBand from '../components/QuoteBand.astro';
+---
+<SiteLayout title="About Us" description="Learn about Spot Color Design Service and our creative advertising, design, and production team in Dubai.">
+  <Banner title="About Us" artwork="about" showTitle />
+  <section class="section"><div class="wrap split">
+    <img class="feature-image" src="/media/about-feature.webp" width="600" height="520" alt="Spotcolor brand artwork featuring Dubai" loading="lazy" />
+    <div><h2>Who We Are</h2><p class="lead">Spot Color Design Service is a creative advertising and branding company based in Dubai, UAE.</p><p>We specialize in large-format digital printing, exhibition stand design and fabrication, event management, 2D and 3D signage, vehicle graphics, AI-powered generative design, and customized promotional gift items.</p><p>We work with businesses of all sizes to build strong brand identities, enhance market presence, and deliver impactful brand experiences. From concept to execution, our team transforms ideas into high-quality visuals across the UAE and beyond.</p></div>
+  </div></section>
+  <Reasons />
+  <section class="section section-muted"><div class="wrap values-grid">
+    <div><h2>Vision</h2><p>To redefine the boundaries of creativity in the region and become the UAE’s most trusted partner for design, printing, and brand experiences that inspire, engage, and elevate.</p></div>
+    <div><h2>Mission</h2><p>To empower brands through intelligent design, innovative print technology, and strategic storytelling, creating connections that last beyond the first impression.</p></div>
+    <div><h2>Values</h2><p>We combine creativity, quality, and purposeful innovation to deliver impactful design and print solutions.</p></div>
+  </div></section>
+  <section class="section"><div class="wrap team"><div class="section-heading"><h2>Meet the Team</h2></div><img src="/media/team.webp" width="1000" height="260" alt="Group portraits of the Spotcolor team" loading="lazy" /></div></section>
+  <QuoteBand />
+</SiteLayout>

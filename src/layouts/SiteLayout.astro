@@ -1,0 +1,120 @@
+---
+import { company, navigation, services } from '../data/site.js';
+import '@fontsource/poppins/latin-700.css';
+import '@fontsource-variable/inter';
+import '../styles/site.css';
+
+const { title, description, noindex = false } = Astro.props;
+const pathname = Astro.url.pathname;
+const pageTitle = title ? `${title} | Spotcolor Dubai` : 'Spotcolor Dubai | Design, Printing & Branding';
+const canonical = new URL(pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/media/favicon.png" type="image/png" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/media/banner-home.webp', Astro.site)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="topbar-links">
+          <a href={`tel:${company.phoneLink}`}><span aria-hidden="true">☎</span> {company.phone}</a>
+          <a href={`mailto:${company.email}`}><span aria-hidden="true">✉</span> {company.email}</a>
+        </div>
+        <a class="topbar-social" href={company.instagram}>Instagram <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <header class="header">
+      <div class="wrap header-inner">
+        <a href="/" class="brand"><img src="/media/logo.webp" width="215" height="55" alt="Spotcolor Design Service home" /></a>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+        <nav id="site-nav" aria-label="Main navigation">
+          {navigation.map(([name, href]) => name === 'Services' ? (
+            <div class="nav-dropdown">
+              <a class:list={[{ active: pathname.startsWith(href) }]} href={href} aria-current={pathname === href ? 'page' : undefined}>{name}</a>
+              <button type="button" class="submenu-toggle" aria-label="Toggle services menu" aria-controls="services-menu" aria-expanded="false"></button>
+              <ul id="services-menu" class="submenu" hidden>
+                {services.map(service => <li><a href={`/services/${service.slug}/`} aria-current={pathname === `/services/${service.slug}/` ? 'page' : undefined}>{service.name}</a></li>)}
+              </ul>
+            </div>
+          ) : <a href={href} aria-current={pathname === href ? 'page' : undefined}>{name}</a>)}
+          <a class="button button-primary header-quote" href="/contact-us/#quote">Get a Quote</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="footer">
+      <div class="wrap footer-grid">
+        <div>
+          <a class="footer-brand" href="/"><img src="/media/logo.webp" width="190" height="48" alt="Spotcolor Design Service" loading="lazy" /></a>
+          <p>Design, printing, and branding services in Dubai.</p>
+        </div>
+        <div><h2>Explore</h2><ul>{navigation.slice(1).map(([name, href]) => <li><a href={href}>{name}</a></li>)}</ul></div>
+        <div><h2>Contact</h2><address>{company.address}</address><ul><li><a href={`tel:${company.phoneLink}`}>{company.phone}</a></li><li><a href={`mailto:${company.email}`}>{company.email}</a></li><li><a href={company.instagram}>Instagram</a></li></ul></div>
+      </div>
+      <div class="wrap footer-end">© {new Date().getUTCFullYear()} {company.name}</div>
+    </footer>
+    <a class="whatsapp" href={company.whatsapp} aria-label="Chat with Spotcolor on WhatsApp" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20l1-4a8 8 0 1 1 3 3z" stroke-linejoin="round"/><path d="M9 8c-2 1 0 5 2 6s4 2 5 0l-2-1-1 1c-2-1-3-2-3-3l1-1-1-2z" stroke-linejoin="round"/></svg>
+    </a>
+    <script>
+      const navigation = document.querySelector('#site-nav');
+      const menuToggle = document.querySelector('.menu-toggle');
+      const dropdown = document.querySelector('.nav-dropdown');
+      const submenu = document.querySelector('#services-menu');
+      const submenuToggle = document.querySelector('.submenu-toggle');
+
+      if (navigation && menuToggle && dropdown && submenu && submenuToggle) {
+        document.querySelector('.header').classList.add('has-menu-script');
+        const desktopHover = window.matchMedia('(min-width: 951px) and (any-hover: hover)');
+        const setSubmenu = (open) => {
+          submenu.hidden = !open;
+          submenuToggle.setAttribute('aria-expanded', String(open));
+        };
+        const setMenu = (open) => {
+          navigation.classList.toggle('is-open', open);
+          menuToggle.setAttribute('aria-expanded', String(open));
+          if (!open) setSubmenu(false);
+        };
+
+        menuToggle.addEventListener('click', () => setMenu(!navigation.classList.contains('is-open')));
+        submenuToggle.addEventListener('click', () => setSubmenu(submenu.hidden));
+        dropdown.addEventListener('pointerenter', (event) => {
+          if (desktopHover.matches && event.pointerType === 'mouse') setSubmenu(true);
+        });
+        dropdown.addEventListener('pointerleave', (event) => {
+          if (desktopHover.matches && event.pointerType === 'mouse' && !submenu.contains(document.activeElement)) {
+            setSubmenu(false);
+          }
+        });
+        dropdown.addEventListener('focusout', (event) => {
+          if (!dropdown.contains(event.relatedTarget) && !dropdown.matches(':hover')) setSubmenu(false);
+        });
+        document.addEventListener('click', (event) => {
+          if (!event.target.closest('.header-inner')) setMenu(false);
+          if (!event.target.closest('.nav-dropdown')) setSubmenu(false);
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key !== 'Escape') return;
+          if (!submenu.hidden) {
+            setSubmenu(false);
+            submenuToggle.focus();
+          } else if (navigation.classList.contains('is-open')) {
+            setMenu(false);
+            menuToggle.focus();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

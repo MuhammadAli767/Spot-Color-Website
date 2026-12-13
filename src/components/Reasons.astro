@@ -1,0 +1,8 @@
+---
+import { reasons } from '../data/site.js';
+---
+<section class="reasons" aria-label="Why work with Spotcolor">
+  <div class="wrap reasons-inner">
+    {reasons.map(reason => <div class="reason" style={`--accent:${reason.color}`}><span class="reason-icon" aria-hidden="true">{reason.mark}</span><h2>{reason.title}</h2><p>{reason.text}</p></div>)}
+  </div>
+</section>

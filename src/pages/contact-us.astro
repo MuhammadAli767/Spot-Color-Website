@@ -1,0 +1,101 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Banner from '../components/Banner.astro';
+import { company, services } from '../data/site.js';
+
+const endpoint = import.meta.env.PUBLIC_QUOTE_ENDPOINT?.trim() || '';
+if (endpoint && !URL.canParse(endpoint)) throw new Error('PUBLIC_QUOTE_ENDPOINT must be an absolute HTTPS URL');
+if (endpoint && new URL(endpoint).protocol !== 'https:') throw new Error('PUBLIC_QUOTE_ENDPOINT must use HTTPS');
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.address)}`;
+---
+<SiteLayout title="Contact Us" description="Contact Spotcolor Dubai for design, printing, and branding enquiries or request a project quote.">
+  <Banner title="Contact Us" artwork="contact" />
+  <section class="section contact-section"><div class="wrap contact-grid">
+    <div class="contact-copy">
+      <h2>Connect With Our Team of Experts</h2>
+      <p>Contact us for project enquiries or support. For career opportunities, send your résumé to <a href={`mailto:${company.careers}`}>{company.careers}</a>.</p>
+      <ul class="contact-details">
+        <li><span aria-hidden="true">☎</span><a href={`tel:${company.phoneLink}`}>{company.phone}</a></li>
+        <li><span aria-hidden="true">✉</span><a href={`mailto:${company.email}`}>{company.email}</a></li>
+        <li><span aria-hidden="true">↗</span><a href={mapUrl}>{company.address}</a></li>
+      </ul>
+    </div>
+    <div id="quote" class="contact-panel">
+      <h2>Get a Quote</h2>
+      <form id="quote-form" action={endpoint || undefined} method="post" data-endpoint={endpoint} data-whatsapp={company.whatsapp} data-email={company.email}>
+        <div class="form-fields">
+          <label>Name <input name="name" autocomplete="name" placeholder="Your name" maxlength="100" required /></label>
+          <label>Email <input name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="150" required /></label>
+          <label>Phone Number <input name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" maxlength="40" /></label>
+          <label>Location <input name="location" autocomplete="address-level2" placeholder="City or area" maxlength="100" /></label>
+          <label class="full-field">Which service are you interested in?
+            <select name="service" required><option value="">Select a service</option>{services.map(service => <option value={service.name} data-slug={service.slug}>{service.name}</option>)}<option value="Other">Other</option></select>
+          </label>
+          <label class="full-field">Message <textarea name="message" rows="5" placeholder="Tell us about your project and timeline" maxlength="1500" required></textarea></label>
+        </div>
+        <div class="form-actions" hidden={!endpoint} data-form-actions>
+          {endpoint ? <button class="button button-white" type="submit">Send Enquiry <span aria-hidden="true">↗</span></button> : <button class="button button-white" type="submit" value="whatsapp">Continue on WhatsApp <span aria-hidden="true">↗</span></button>}
+          <button class="button button-inverse-outline" type="submit" value="email">Open Email Draft</button>
+        </div>
+        {!endpoint && <noscript><p><a href={company.whatsapp}>Ask for a quote on WhatsApp</a> or <a href={`mailto:${company.email}`}>email our team</a>.</p></noscript>}
+        <p class="form-status" role="status" data-form-status></p>
+      </form>
+    </div>
+  </div></section>
+</SiteLayout>
+<script>
+  const form = document.querySelector('#quote-form');
+  const status = form.querySelector('[data-form-status]');
+  const actions = form.querySelector('[data-form-actions]');
+  const service = form.elements.namedItem('service');
+  const requestedService = new URLSearchParams(location.search).get('service');
+  const selected = Array.from(service.options).find(option => option.dataset.slug === requestedService);
+  if (selected) service.value = selected.value;
+  actions.hidden = false;
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const values = new FormData(form);
+    const draft = [
+      'Hello Spotcolor, I would like a quote.',
+      '',
+      `Name: ${values.get('name')}`,
+      `Email: ${values.get('email')}`,
+      `Phone: ${values.get('phone') || '—'}`,
+      `Location: ${values.get('location') || '—'}`,
+      `Service: ${values.get('service')}`,
+      '',
+      values.get('message'),
+    ].join('\n');
+
+    if (event.submitter?.value === 'email') {
+      const subject = encodeURIComponent(`Quote request – ${values.get('service')}`);
+      status.textContent = 'Review the draft in your email app and send it when ready.';
+      location.href = `mailto:${form.dataset.email}?subject=${subject}&body=${encodeURIComponent(draft.replaceAll('\n', '\r\n'))}`;
+      return;
+    }
+
+    if (!form.dataset.endpoint) {
+      status.textContent = 'Review the message in WhatsApp and tap Send when ready.';
+      const whatsapp = new URL(form.dataset.whatsapp);
+      whatsapp.searchParams.set('text', draft);
+      location.href = whatsapp.href;
+      return;
+    }
+
+    const sendButton = actions.querySelector('button:not([value])');
+    if (sendButton.disabled) return;
+    sendButton.disabled = true;
+    status.textContent = 'Sending your enquiry…';
+    try {
+      const response = await fetch(form.dataset.endpoint, { method: 'POST', body: values, headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error('Quote delivery failed');
+      form.reset();
+      status.textContent = 'Thanks. Your enquiry has been sent.';
+    } catch {
+      status.textContent = 'Your enquiry could not be sent. Please try again or open an email draft.';
+    } finally {
+      sendButton.disabled = false;
+    }
+  });
+</script>
