@@ -1,9 +1,13 @@
 ---
+import { getLocale } from '../data/locales.js';
+
 const { title, artwork, subtitle, showTitle = false } = Astro.props;
+const { banner, isArabic } = getLocale(Astro.url);
+const image = banner(artwork);
 ---
-<section class:list={['banner', { 'banner-plain': !artwork, 'banner-captioned': showTitle }]} aria-labelledby="page-title">
-  {artwork && <img class="banner-image" src={`/media/banner-${artwork}.webp`} alt="" fetchpriority="high" decoding="async" />}
-  <div class:list={['wrap', { 'visually-hidden': artwork && !showTitle }]}>
+<section class:list={['banner', { 'banner-plain': !image, 'banner-captioned': image && showTitle && !isArabic, 'banner-localized-caption': image && showTitle && isArabic }]} aria-labelledby="page-title">
+  {image && <img class="banner-image" src={image} alt="" width={isArabic ? artwork === 'services' ? 1800 : 2898 : undefined} height={isArabic ? artwork === 'services' ? 720 : 566 : undefined} fetchpriority="high" decoding="async" />}
+  <div class:list={['wrap', { 'visually-hidden': image && !showTitle }]}>
     <h1 id="page-title">{title}</h1>
     {subtitle && <p>{subtitle}</p>}
   </div>

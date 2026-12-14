@@ -1,43 +1,46 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Banner from '../components/Banner.astro';
-import { company, services } from '../data/site.js';
+import { company, services as englishServices } from '../data/site.js';
+import { getLocale } from '../data/locales.js';
 
+const { t, address, services, quote } = getLocale(Astro.url);
+const title = t('Contact Us', 'تواصل معنا');
 const endpoint = import.meta.env.PUBLIC_QUOTE_ENDPOINT?.trim() || '';
 if (endpoint && !URL.canParse(endpoint)) throw new Error('PUBLIC_QUOTE_ENDPOINT must be an absolute HTTPS URL');
 if (endpoint && new URL(endpoint).protocol !== 'https:') throw new Error('PUBLIC_QUOTE_ENDPOINT must use HTTPS');
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.address)}`;
 ---
-<SiteLayout title="Contact Us" description="Contact Spotcolor Dubai for design, printing, and branding enquiries or request a project quote.">
-  <Banner title="Contact Us" artwork="contact" />
+<SiteLayout title={title} description={t('Contact Spotcolor Dubai for design, printing, and branding enquiries or request a project quote.', 'تواصل مع فريق سبوت كلر في دبي للاستفسار عن خدمات التصميم والطباعة والهوية البصرية أو لطلب عرض سعر.')}>
+  <Banner title={title} artwork="contact" />
   <section class="section contact-section"><div class="wrap contact-grid">
     <div class="contact-copy">
-      <h2>Connect With Our Team of Experts</h2>
-      <p>Contact us for project enquiries or support. For career opportunities, send your résumé to <a href={`mailto:${company.careers}`}>{company.careers}</a>.</p>
+      <h2>{t('Connect With Our Team of Experts', 'تواصل مع فريقنا')}</h2>
+      <p>{t('Contact us for project enquiries or support. For career opportunities, send your résumé to', 'يسعدنا الرد على استفساراتك ومساعدتك في تجهيز مشروعك. وللتقدّم للوظائف، أرسل سيرتك الذاتية إلى')} <a dir="ltr" href={`mailto:${company.careers}`}>{company.careers}</a>.</p>
       <ul class="contact-details">
-        <li><span aria-hidden="true">☎</span><a href={`tel:${company.phoneLink}`}>{company.phone}</a></li>
-        <li><span aria-hidden="true">✉</span><a href={`mailto:${company.email}`}>{company.email}</a></li>
-        <li><span aria-hidden="true">↗</span><a href={mapUrl}>{company.address}</a></li>
+        <li><span aria-hidden="true">☎</span><a dir="ltr" href={`tel:${company.phoneLink}`}>{company.phone}</a></li>
+        <li><span aria-hidden="true">✉</span><a dir="ltr" href={`mailto:${company.email}`}>{company.email}</a></li>
+        <li><span aria-hidden="true">↗</span><a href={mapUrl}>{address}</a></li>
       </ul>
     </div>
     <div id="quote" class="contact-panel">
-      <h2>Get a Quote</h2>
+      <h2>{quote}</h2>
       <form id="quote-form" action={endpoint || undefined} method="post" data-endpoint={endpoint} data-whatsapp={company.whatsapp} data-email={company.email}>
         <div class="form-fields">
-          <label>Name <input name="name" autocomplete="name" placeholder="Your name" maxlength="100" required /></label>
-          <label>Email <input name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="150" required /></label>
-          <label>Phone Number <input name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" maxlength="40" /></label>
-          <label>Location <input name="location" autocomplete="address-level2" placeholder="City or area" maxlength="100" /></label>
-          <label class="full-field">Which service are you interested in?
-            <select name="service" required><option value="">Select a service</option>{services.map(service => <option value={service.name} data-slug={service.slug}>{service.name}</option>)}<option value="Other">Other</option></select>
+          <label>{t('Name', 'الاسم')} <input name="name" dir="auto" autocomplete="name" placeholder={t('Your name', 'اسمك')} maxlength="100" required /></label>
+          <label>{t('Email', 'البريد الإلكتروني')} <input name="email" type="email" dir="ltr" autocomplete="email" placeholder="you@example.com" maxlength="150" required /></label>
+          <label>{t('Phone Number', 'رقم الهاتف')} <input name="phone" type="tel" dir={t('ltr', 'auto')} autocomplete="tel" placeholder={t('Your phone number', 'رقم هاتفك')} maxlength="40" /></label>
+          <label>{t('Location', 'الموقع')} <input name="location" dir="auto" autocomplete="address-level2" placeholder={t('City or area', 'الإمارة أو المنطقة')} maxlength="100" /></label>
+          <label class="full-field">{t('Which service are you interested in?', 'ما الخدمة التي تحتاج إليها؟')}
+            <select name="service" required><option value="">{t('Select a service', 'اختر خدمة')}</option>{services.map((service, index) => <option value={englishServices[index].name} data-slug={service.slug}>{service.name}</option>)}<option value="Other">{t('Other', 'أخرى')}</option></select>
           </label>
-          <label class="full-field">Message <textarea name="message" rows="5" placeholder="Tell us about your project and timeline" maxlength="1500" required></textarea></label>
+          <label class="full-field">{t('Message', 'الرسالة')} <textarea name="message" dir="auto" rows="5" placeholder={t('Tell us about your project and timeline', 'اذكر تفاصيل المشروع والموعد المطلوب للتنفيذ')} maxlength="1500" required></textarea></label>
         </div>
         <div class="form-actions" hidden={!endpoint} data-form-actions>
-          {endpoint ? <button class="button button-white" type="submit">Send Enquiry <span aria-hidden="true">↗</span></button> : <button class="button button-white" type="submit" value="whatsapp">Continue on WhatsApp <span aria-hidden="true">↗</span></button>}
-          <button class="button button-inverse-outline" type="submit" value="email">Open Email Draft</button>
+          {endpoint ? <button class="button button-white" type="submit">{t('Send Enquiry', 'أرسل الاستفسار')} <span aria-hidden="true">↗</span></button> : <button class="button button-white" type="submit" value="whatsapp">{t('Continue on WhatsApp', 'متابعة عبر واتساب')} <span aria-hidden="true">↗</span></button>}
+          <button class="button button-inverse-outline" type="submit" value="email">{t('Open Email Draft', 'فتح مسودة بريد إلكتروني')}</button>
         </div>
-        {!endpoint && <noscript><p><a href={company.whatsapp}>Ask for a quote on WhatsApp</a> or <a href={`mailto:${company.email}`}>email our team</a>.</p></noscript>}
+        {!endpoint && <noscript><p><a href={company.whatsapp}>{t('Ask for a quote on WhatsApp', 'اطلب عرض سعر عبر واتساب')}</a> {t('or', 'أو')} <a href={`mailto:${company.email}`}>{t('email our team', 'راسل فريقنا بالبريد الإلكتروني')}</a>.</p></noscript>}
         <p class="form-status" role="status" data-form-status></p>
       </form>
     </div>
@@ -48,35 +51,46 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
   const status = form.querySelector('[data-form-status]');
   const actions = form.querySelector('[data-form-actions]');
   const service = form.elements.namedItem('service');
+  const isArabic = document.documentElement.matches(':lang(ar)');
+  const t = (english, arabic) => isArabic ? arabic : english;
   const requestedService = new URLSearchParams(location.search).get('service');
   const selected = Array.from(service.options).find(option => option.dataset.slug === requestedService);
   if (selected) service.value = selected.value;
   actions.hidden = false;
 
+  if (isArabic) {
+    form.addEventListener('invalid', ({ target }) => {
+      if (target.validity.valueMissing) target.setCustomValidity('يرجى تعبئة هذا الحقل.');
+      if (target.validity.typeMismatch) target.setCustomValidity('يرجى إدخال بريد إلكتروني صحيح.');
+    }, true);
+    form.addEventListener('input', ({ target }) => target.setCustomValidity(''));
+  }
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const values = new FormData(form);
+    const serviceLabel = service.selectedOptions[0].textContent;
     const draft = [
-      'Hello Spotcolor, I would like a quote.',
+      t('Hello Spotcolor, I would like a quote.', 'مرحباً بفريق سبوت كلر، أود الحصول على عرض سعر للمشروع الموضّح أدناه.'),
       '',
-      `Name: ${values.get('name')}`,
-      `Email: ${values.get('email')}`,
-      `Phone: ${values.get('phone') || '—'}`,
-      `Location: ${values.get('location') || '—'}`,
-      `Service: ${values.get('service')}`,
+      `${t('Name', 'الاسم')}: ${values.get('name')}`,
+      `${t('Email', 'البريد الإلكتروني')}: ${values.get('email')}`,
+      `${t('Phone', 'الهاتف')}: ${values.get('phone') || '—'}`,
+      `${t('Location', 'الموقع')}: ${values.get('location') || '—'}`,
+      `${t('Service', 'الخدمة')}: ${serviceLabel}`,
       '',
       values.get('message'),
     ].join('\n');
 
     if (event.submitter?.value === 'email') {
-      const subject = encodeURIComponent(`Quote request – ${values.get('service')}`);
-      status.textContent = 'Review the draft in your email app and send it when ready.';
+      const subject = encodeURIComponent(`${t('Quote request', 'طلب عرض سعر')} – ${serviceLabel}`);
+      status.textContent = t('Review the draft in your email app and send it when ready.', 'راجع مسودة البريد الإلكتروني قبل إرسالها.');
       location.href = `mailto:${form.dataset.email}?subject=${subject}&body=${encodeURIComponent(draft.replaceAll('\n', '\r\n'))}`;
       return;
     }
 
     if (!form.dataset.endpoint) {
-      status.textContent = 'Review the message in WhatsApp and tap Send when ready.';
+      status.textContent = t('Review the message in WhatsApp and tap Send when ready.', 'راجع الرسالة في واتساب، ثم اضغط على «إرسال».');
       const whatsapp = new URL(form.dataset.whatsapp);
       whatsapp.searchParams.set('text', draft);
       location.href = whatsapp.href;
@@ -86,14 +100,14 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
     const sendButton = actions.querySelector('button:not([value])');
     if (sendButton.disabled) return;
     sendButton.disabled = true;
-    status.textContent = 'Sending your enquiry…';
+    status.textContent = t('Sending your enquiry…', 'جارٍ إرسال استفسارك…');
     try {
       const response = await fetch(form.dataset.endpoint, { method: 'POST', body: values, headers: { Accept: 'application/json' } });
       if (!response.ok) throw new Error('Quote delivery failed');
       form.reset();
-      status.textContent = 'Thanks. Your enquiry has been sent.';
+      status.textContent = t('Thanks. Your enquiry has been sent.', 'تم إرسال استفسارك. شكراً لتواصلك معنا.');
     } catch {
-      status.textContent = 'Your enquiry could not be sent. Please try again or open an email draft.';
+      status.textContent = t('Your enquiry could not be sent. Please try again or open an email draft.', 'تعذّر إرسال الاستفسار. يُرجى إعادة المحاولة أو التواصل عبر البريد الإلكتروني.');
     } finally {
       sendButton.disabled = false;
     }

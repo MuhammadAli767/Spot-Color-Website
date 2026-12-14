@@ -4,16 +4,19 @@ import Banner from '../components/Banner.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
 import QuoteBand from '../components/QuoteBand.astro';
 import { projects } from '../data/work.js';
+import { getLocale } from '../data/locales.js';
 
+const { t, category } = getLocale(Astro.url);
+const title = t('Portfolio', 'أعمالنا');
 const categories = [...new Set(projects.map(project => project.category))];
 ---
-<SiteLayout title="Portfolio" description="See selected Spotcolor projects in Dubai including exhibition displays, print, signage, vehicle graphics, and brand identity.">
-  <Banner title="Portfolio" artwork="portfolio" />
+<SiteLayout title={title} description={t('See selected Spotcolor projects in Dubai including exhibition displays, print, signage, vehicle graphics, and brand identity.', 'تصفّح نماذج من مشاريع سبوت كلر في دبي في تجهيز المعارض والطباعة واللوحات الإعلانية وتغليف المركبات والهوية البصرية.')}>
+  <Banner title={title} artwork="portfolio" />
   <section class="section section-muted"><div class="wrap">
-    <div class="section-heading"><h2>Selected Work</h2></div>
-    <div class="filters" aria-label="Filter portfolio" hidden data-project-filters>
-      <button type="button" data-filter="" aria-pressed="true">All Projects</button>
-      {categories.map(category => <button type="button" data-filter={category} aria-pressed="false">{category}</button>)}
+    <div class="section-heading"><h2>{t('Selected Work', 'مختارات من أعمالنا')}</h2></div>
+    <div class="filters" aria-label={t('Filter portfolio', 'تصفية المشاريع')} hidden data-project-filters>
+      <button type="button" data-filter="" aria-pressed="true">{t('All Projects', 'جميع المشاريع')}</button>
+      {categories.map(name => <button type="button" data-filter={name} aria-pressed="false">{category(name)}</button>)}
     </div>
     <p class="visually-hidden" role="status" data-project-status></p>
     <ProjectGrid items={projects} featured />
@@ -26,6 +29,8 @@ const categories = [...new Set(projects.map(project => project.category))];
   const grid = document.querySelector('[data-project-grid]');
   const projects = grid.querySelectorAll('article');
   const status = document.querySelector('[data-project-status]');
+  const isArabic = document.documentElement.matches(':lang(ar)');
+  const formatCount = new Intl.NumberFormat(document.documentElement.lang);
   filters.hidden = false;
 
   for (const button of buttons) {
@@ -37,7 +42,9 @@ const categories = [...new Set(projects.map(project => project.category))];
         project.hidden = Boolean(button.dataset.filter && project.dataset.category !== button.dataset.filter);
         if (!project.hidden) count++;
       }
-      status.textContent = `${count} ${count === 1 ? 'project' : 'projects'} shown`;
+      status.textContent = isArabic
+        ? `عدد المشاريع المعروضة: ${formatCount.format(count)}`
+        : `${count} ${count === 1 ? 'project' : 'projects'} shown`;
     });
   }
 </script>

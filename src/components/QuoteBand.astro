@@ -1,9 +1,11 @@
 ---
-const { href = '/contact-us/#quote' } = Astro.props;
+import { getLocale } from '../data/locales.js';
+const { t, link, quote } = getLocale(Astro.url);
+const { href = link('/contact-us/#quote') } = Astro.props;
 ---
 <section class="quote-band">
   <div class="wrap quote-band-inner">
-    <div><h2>Let’s talk about your project</h2><p>Share what you need and when you need it.</p></div>
-    <a class="button button-white" href={href}>Get a Quote <span aria-hidden="true">↗</span></a>
+    <div><h2>{t('Let’s talk about your project', 'حدّثنا عن مشروعك')}</h2><p>{t('Share what you need and when you need it.', 'أرسل تفاصيل مشروعك والموعد المطلوب للتنفيذ.')}</p></div>
+    <a class="button button-white" href={href}>{quote} <span aria-hidden="true">↗</span></a>
   </div>
 </section>

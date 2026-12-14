@@ -1,11 +1,12 @@
 ---
-import { services } from '../data/site.js';
+import { getLocale } from '../data/locales.js';
+const { t, link, media, services } = getLocale(Astro.url);
 ---
 <div class="service-grid">
   {services.map(service => (
-    <a class="service-card" href={`/services/${service.slug}/`}>
-      <img src={`/media/${service.image}.webp`} alt="" width="360" height="240" loading="lazy" decoding="async" />
-      <div class="service-card-copy"><h3>{service.name}</h3><p>{service.summary}</p><span class="text-link">Explore service <span aria-hidden="true">↗</span></span></div>
+    <a class="service-card" href={link(`/services/${service.slug}/`)}>
+      <img src={media(service.image)} alt="" width="360" height={t(240, 360)} loading="lazy" decoding="async" />
+      <div class="service-card-copy"><h3>{service.name}</h3><p>{service.summary}</p><span class="text-link">{t('Explore service', 'تفاصيل الخدمة')} <span aria-hidden="true">↗</span></span></div>
     </a>
   ))}
 </div>

@@ -1,7 +1,8 @@
 ---
-import { reasons } from '../data/site.js';
+import { getLocale } from '../data/locales.js';
+const { t, reasons } = getLocale(Astro.url);
 ---
-<section class="reasons" aria-label="Why work with Spotcolor">
+<section class="reasons" aria-label={t('Why work with Spotcolor', 'لماذا تختار سبوت كلر؟')}>
   <div class="wrap reasons-inner">
     {reasons.map(reason => <div class="reason" style={`--accent:${reason.color}`}><span class="reason-icon" aria-hidden="true">{reason.mark}</span><h2>{reason.title}</h2><p>{reason.text}</p></div>)}
   </div>

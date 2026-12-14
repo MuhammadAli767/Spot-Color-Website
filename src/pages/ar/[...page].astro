@@ -1,0 +1,30 @@
+---
+import Home from '../index.astro';
+import About from '../about-us.astro';
+import Services from '../services/index.astro';
+import Service from '../services/[slug].astro';
+import Portfolio from '../portfolio.astro';
+import Blogs from '../blogs/index.astro';
+import Blog from '../blogs/[slug].astro';
+import Contact from '../contact-us.astro';
+import NotFound from '../404.astro';
+import { getLocale } from '../../data/locales.js';
+
+export function getStaticPaths() {
+  const { services, posts } = getLocale(new URL('https://spotco.ae/ar/'));
+  return [
+    { params: { page: undefined }, props: { Page: Home } },
+    { params: { page: 'about-us' }, props: { Page: About } },
+    { params: { page: 'services' }, props: { Page: Services } },
+    { params: { page: 'portfolio' }, props: { Page: Portfolio } },
+    { params: { page: 'blogs' }, props: { Page: Blogs } },
+    { params: { page: 'contact-us' }, props: { Page: Contact } },
+    { params: { page: '404' }, props: { Page: NotFound } },
+    ...services.map(service => ({ params: { page: `services/${service.slug}` }, props: { Page: Service, service } })),
+    ...posts.map(post => ({ params: { page: `blogs/${post.slug}` }, props: { Page: Blog, post } })),
+  ];
+}
+
+const { Page, ...props } = Astro.props;
+---
+<Page {...props} />

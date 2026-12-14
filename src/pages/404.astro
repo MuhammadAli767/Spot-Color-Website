@@ -1,8 +1,12 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Banner from '../components/Banner.astro';
+import { getLocale } from '../data/locales.js';
+
+const { t, link } = getLocale(Astro.url);
+const title = t('Page Not Found', 'الصفحة غير موجودة');
 ---
-<SiteLayout title="Page Not Found" description="Find your way back to the Spotcolor website." noindex>
-  <Banner title="Page Not Found" />
-  <section class="section"><div class="wrap prose"><p>The page may have moved. Explore our services or return to the homepage.</p><div class="actions"><a class="button button-primary" href="/">Back to Home</a><a class="button button-outline" href="/services/">Browse Services</a></div></div></section>
+<SiteLayout title={title} description={t('Find your way back to the Spotcolor website.', 'العودة إلى موقع سبوت كلر.')} noindex>
+  <Banner title={title} />
+  <section class="section"><div class="wrap prose"><p>{t('The page may have moved. Explore our services or return to the homepage.', 'ربما تغيّر عنوان الصفحة. تصفّح خدماتنا أو عد إلى الصفحة الرئيسية.')}</p><div class="actions"><a class="button button-primary" href={link('/')}>{t('Back to Home', 'العودة إلى الرئيسية')}</a><a class="button button-outline" href={link('/services/')}>{t('Browse Services', 'تصفّح الخدمات')}</a></div></div></section>
 </SiteLayout>

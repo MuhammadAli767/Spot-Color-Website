@@ -1,16 +1,21 @@
 ---
-import { company, navigation, services } from '../data/site.js';
+import { company } from '../data/site.js';
+import { arabicLanguage, getLocale } from '../data/locales.js';
 import '@fontsource/poppins/latin-700.css';
 import '@fontsource-variable/inter';
 import '../styles/site.css';
 
 const { title, description, noindex = false } = Astro.props;
-const pathname = Astro.url.pathname;
-const pageTitle = title ? `${title} | Spotcolor Dubai` : 'Spotcolor Dubai | Design, Printing & Branding';
-const canonical = new URL(pathname, Astro.site);
+const { t, link, lang, dir, media, path, navigation, services, quote, companyName, address } = getLocale(Astro.url);
+const brandTitle = t('Spotcolor Dubai', 'سبوت كلر دبي');
+const pageTitle = title ? `${title} | ${brandTitle}` : t('Spotcolor Dubai | Design, Printing & Branding', 'سبوت كلر دبي | التصميم والطباعة والهوية البصرية');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const englishPath = noindex ? '/404.html' : path;
+const arabicPath = noindex ? '/ar/404/' : `/ar${path}`;
+const languages = [['en', 'English', englishPath], [arabicLanguage, 'العربية', arabicPath]];
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang} dir={dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -18,37 +23,49 @@ const canonical = new URL(pathname, Astro.site);
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
+    {!noindex && languages.map(([code, , href]) => <link rel="alternate" hreflang={code} href={new URL(href, Astro.site)} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL(englishPath, Astro.site)} />}
     <link rel="icon" href="/media/favicon.png" type="image/png" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL('/media/banner-home.webp', Astro.site)} />
+    <meta property="og:image" content={new URL(media('banner-home'), Astro.site)} />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{t('Skip to content', 'انتقل إلى المحتوى')}</a>
     <div class="topbar">
       <div class="wrap topbar-inner">
         <div class="topbar-links">
-          <a href={`tel:${company.phoneLink}`}><span aria-hidden="true">☎</span> {company.phone}</a>
-          <a href={`mailto:${company.email}`}><span aria-hidden="true">✉</span> {company.email}</a>
+          <a href={`tel:${company.phoneLink}`}><span aria-hidden="true">☎</span> <bdi dir="ltr">{company.phone}</bdi></a>
+          <a href={`mailto:${company.email}`}><span aria-hidden="true">✉</span> <bdi dir="ltr">{company.email}</bdi></a>
         </div>
-        <a class="topbar-social" href={company.instagram}>Instagram <span aria-hidden="true">↗</span></a>
+        <div class="topbar-options">
+          <a class="topbar-social" href={company.instagram}>{t('Instagram', 'إنستغرام')} <span aria-hidden="true">↗</span></a>
+          <nav class="language-switch" aria-label={t('Website language', 'لغة الموقع')}>
+            {languages.map(([code, label, href]) => code === lang
+              ? <span lang={code} aria-current="true">{label}</span>
+              : <a lang={code} href={href} hreflang={code} data-language-link>{label}</a>)}
+          </nav>
+        </div>
       </div>
     </div>
     <header class="header">
       <div class="wrap header-inner">
-        <a href="/" class="brand"><img src="/media/logo.webp" width="215" height="55" alt="Spotcolor Design Service home" /></a>
-        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
-        <nav id="site-nav" aria-label="Main navigation">
-          {navigation.map(([name, href]) => name === 'Services' ? (
+        <a href={link('/')} class="brand"><img src="/media/logo.webp" width="215" height="55" alt={t('Spotcolor Design Service home', 'سبوت كلر لخدمات التصميم، الصفحة الرئيسية')} /></a>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">{t('Menu', 'القائمة')} <span aria-hidden="true">☰</span></button>
+        <nav id="site-nav" aria-label={t('Main navigation', 'التنقل الرئيسي')}>
+          {navigation.map(([name, href]) => href === link('/services/') ? (
             <div class="nav-dropdown">
-              <a class:list={[{ active: pathname.startsWith(href) }]} href={href} aria-current={pathname === href ? 'page' : undefined}>{name}</a>
-              <button type="button" class="submenu-toggle" aria-label="Toggle services menu" aria-controls="services-menu" aria-expanded="false"></button>
+              <a class:list={[{ active: link(path).startsWith(href) }]} href={href} aria-current={link(path) === href ? 'page' : undefined}>{name}</a>
+              <button type="button" class="submenu-toggle" aria-label={t('Toggle services menu', 'إظهار قائمة الخدمات أو إخفاؤها')} aria-controls="services-menu" aria-expanded="false"></button>
               <ul id="services-menu" class="submenu" hidden>
-                {services.map(service => <li><a href={`/services/${service.slug}/`} aria-current={pathname === `/services/${service.slug}/` ? 'page' : undefined}>{service.name}</a></li>)}
+                {services.map(service => {
+                  const servicePath = `/services/${service.slug}/`;
+                  return <li><a href={link(servicePath)} aria-current={path === servicePath ? 'page' : undefined}>{service.name}</a></li>;
+                })}
               </ul>
             </div>
-          ) : <a href={href} aria-current={pathname === href ? 'page' : undefined}>{name}</a>)}
-          <a class="button button-primary header-quote" href="/contact-us/#quote">Get a Quote</a>
+          ) : <a href={href} aria-current={link(path) === href ? 'page' : undefined}>{name}</a>)}
+          <a class="button button-primary header-quote" href={link('/contact-us/#quote')}>{quote}</a>
         </nav>
       </div>
     </header>
@@ -56,18 +73,24 @@ const canonical = new URL(pathname, Astro.site);
     <footer class="footer">
       <div class="wrap footer-grid">
         <div>
-          <a class="footer-brand" href="/"><img src="/media/logo.webp" width="190" height="48" alt="Spotcolor Design Service" loading="lazy" /></a>
-          <p>Design, printing, and branding services in Dubai.</p>
+          <a class="footer-brand" href={link('/')}><img src="/media/logo.webp" width="190" height="48" alt={companyName} loading="lazy" /></a>
+          <p>{t('Design, printing, and branding services in Dubai.', 'خدمات التصميم والطباعة والهوية البصرية في دبي.')}</p>
         </div>
-        <div><h2>Explore</h2><ul>{navigation.slice(1).map(([name, href]) => <li><a href={href}>{name}</a></li>)}</ul></div>
-        <div><h2>Contact</h2><address>{company.address}</address><ul><li><a href={`tel:${company.phoneLink}`}>{company.phone}</a></li><li><a href={`mailto:${company.email}`}>{company.email}</a></li><li><a href={company.instagram}>Instagram</a></li></ul></div>
+        <div><h2>{t('Explore', 'تصفّح الموقع')}</h2><ul>{navigation.slice(1).map(([name, href]) => <li><a href={href}>{name}</a></li>)}</ul></div>
+        <div><h2>{t('Contact', 'التواصل')}</h2><address>{address}</address><ul><li><a dir="ltr" href={`tel:${company.phoneLink}`}>{company.phone}</a></li><li><a dir="ltr" href={`mailto:${company.email}`}>{company.email}</a></li><li><a href={company.instagram}>{t('Instagram', 'إنستغرام')}</a></li></ul></div>
       </div>
-      <div class="wrap footer-end">© {new Date().getUTCFullYear()} {company.name}</div>
+      <div class="wrap footer-end">© {new Date().getUTCFullYear()} {companyName}</div>
     </footer>
-    <a class="whatsapp" href={company.whatsapp} aria-label="Chat with Spotcolor on WhatsApp" target="_blank" rel="noopener noreferrer">
+    <a class="whatsapp" href={company.whatsapp} aria-label={t('Chat with Spotcolor on WhatsApp', 'راسل سبوت كلر على واتساب')} target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20l1-4a8 8 0 1 1 3 3z" stroke-linejoin="round"/><path d="M9 8c-2 1 0 5 2 6s4 2 5 0l-2-1-1 1c-2-1-3-2-3-3l1-1-1-2z" stroke-linejoin="round"/></svg>
     </a>
     <script>
+      const languageLink = document.querySelector('[data-language-link]');
+      if (languageLink instanceof HTMLAnchorElement) {
+        languageLink.search = location.search;
+        languageLink.hash = location.hash;
+      }
+
       const navigation = document.querySelector('#site-nav');
       const menuToggle = document.querySelector('.menu-toggle');
       const dropdown = document.querySelector('.nav-dropdown');

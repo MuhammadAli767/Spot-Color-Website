@@ -2,12 +2,15 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Banner from '../../components/Banner.astro';
 import QuoteBand from '../../components/QuoteBand.astro';
-import { posts } from '../../data/work.js';
+import { getLocale } from '../../data/locales.js';
+
+const { t, link, media, posts } = getLocale(Astro.url);
+const title = t('Blogs', 'المدونة');
 ---
-<SiteLayout title="Blogs" description="Practical guides from Spotcolor on preparing for print, exhibitions, and vehicle branding.">
-  <Banner title="Blogs" artwork="blogs" />
-  <section class="section section-muted"><div class="wrap"><div class="section-heading"><h2>Design & Print Guides</h2></div><div class="project-grid">
-    {posts.map(post => <article class="blog-card"><a href={`/blogs/${post.slug}/`}><img src={`/media/${post.image}.webp`} alt="" width="460" height="250" loading="lazy" /><div class="blog-copy"><p class="eyebrow">{post.category}</p><h3>{post.title}</h3><p>{post.summary}</p><span class="text-link">Read Guide <span aria-hidden="true">↗</span></span></div></a></article>)}
+<SiteLayout title={title} description={t('Practical guides from Spotcolor on preparing for print, exhibitions, and vehicle branding.', 'أدلة عملية من سبوت كلر لتجهيز طلبات الطباعة والتخطيط لأجنحة المعارض وتغليف المركبات بالهوية البصرية.')}>
+  <Banner title={title} artwork="blogs" />
+  <section class="section section-muted"><div class="wrap"><div class="section-heading"><h2>{t('Design & Print Guides', 'أدلة التصميم والطباعة')}</h2></div><div class="project-grid">
+    {posts.map(post => <article class="blog-card"><a href={link(`/blogs/${post.slug}/`)}><img src={media(post.image)} alt="" width="460" height={t(250, 460)} loading="lazy" /><div class="blog-copy"><p class="eyebrow">{post.category}</p><h3>{post.title}</h3><p>{post.summary}</p><span class="text-link">{t('Read Guide', 'اقرأ الدليل')} <span aria-hidden="true">↗</span></span></div></a></article>)}
   </div></div></section>
   <QuoteBand />
 </SiteLayout>

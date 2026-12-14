@@ -1,18 +1,21 @@
 ---
+import { getLocale } from '../data/locales.js';
+
 const { items, featured = false } = Astro.props;
+const { t, category, projectTitle } = getLocale(Astro.url);
 ---
 <div class:list={['project-grid', { 'project-grid-featured': featured }]} data-project-grid>
   {items.map(project => (
     <article class="project-card" data-category={project.category}>
       <a class="project-link" href={`/media/project-${project.slug}.webp`} data-project-link>
         <div class="project-media"><img src={`/media/project-${project.slug}.webp`} width="600" height="420" alt="" loading="lazy" decoding="async" /></div>
-        <div class="project-caption"><div><p>{project.category}</p><h3>{project.title}</h3></div><span class="project-arrow" aria-hidden="true">↗</span></div>
+        <div class="project-caption"><div><p>{category(project.category)}</p><h3>{projectTitle(project)}</h3></div><span class="project-arrow" aria-hidden="true">↗</span></div>
       </a>
     </article>
   ))}
 </div>
-<dialog class="project-dialog" aria-label="Project image" data-project-dialog>
-  <form method="dialog"><button type="submit" class="button button-white" aria-label="Close project image">Close ×</button></form>
+<dialog class="project-dialog" aria-label={t('Project image', 'صورة المشروع')} data-project-dialog>
+  <form method="dialog"><button type="submit" class="button button-white" aria-label={t('Close project image', 'إغلاق صورة المشروع')}>{t('Close', 'إغلاق')} ×</button></form>
   <img alt="" />
   <p></p>
 </dialog>

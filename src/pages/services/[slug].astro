@@ -6,22 +6,24 @@ import ProjectGrid from '../../components/ProjectGrid.astro';
 import QuoteBand from '../../components/QuoteBand.astro';
 import { services } from '../../data/site.js';
 import { projects } from '../../data/work.js';
+import { getLocale } from '../../data/locales.js';
 
 export function getStaticPaths() {
   return services.map(service => ({ params: { slug: service.slug }, props: { service } }));
 }
 const { service } = Astro.props;
+const { t, link, media } = getLocale(Astro.url);
 const relatedProjects = projects.filter(project => project.category === service.portfolio).slice(0, 3);
-const quoteUrl = `/contact-us/?service=${service.slug}#quote`;
+const quoteUrl = link(`/contact-us/?service=${service.slug}#quote`);
 ---
 <SiteLayout title={service.name} description={service.summary}>
   <Banner title={service.name} artwork={service.banner} />
-  <nav class="wrap breadcrumbs" aria-label="Breadcrumb"><a href="/services/">All Services</a><span aria-hidden="true">/</span><span aria-current="page">{service.name}</span></nav>
+  <nav class="wrap breadcrumbs" aria-label={t('Breadcrumb', 'مسار التنقل')}><a href={link('/services/')}>{t('All Services', 'جميع الخدمات')}</a><span aria-hidden="true">/</span><span aria-current="page">{service.name}</span></nav>
   <Reasons />
   <section class="section service-detail"><div class="wrap split">
-    <img class="feature-image" src={`/media/${service.feature || service.image}.webp`} width="600" height="520" alt={`${service.name} artwork from Spotcolor`} loading="lazy" />
-    <div><h2>{service.name} in Dubai</h2><p class="lead">{service.intro}</p><p>{service.details}</p><ul class="offerings">{service.offerings.map(item => <li>{item}</li>)}</ul><a class="button button-primary" href={quoteUrl}>Request a Quote <span aria-hidden="true">↗</span></a></div>
+    <img class="feature-image" src={media(service.feature || service.image)} width="600" height={t(520, 600)} alt={t(`${service.name} artwork from Spotcolor`, `تصميم من سبوت كلر لخدمة ${service.name}`)} loading="lazy" />
+    <div><h2>{t(`${service.name} in Dubai`, `${service.name} في دبي`)}</h2><p class="lead">{service.intro}</p><p>{service.details}</p><ul class="offerings">{service.offerings.map(item => <li>{item}</li>)}</ul><a class="button button-primary" href={quoteUrl}>{t('Request a Quote', 'اطلب عرض سعر')} <span aria-hidden="true">↗</span></a></div>
   </div></section>
-  {relatedProjects.length > 0 && <section class="section section-muted"><div class="wrap"><div class="section-heading heading-row"><h2>Our Portfolio</h2><a class="text-link" href="/portfolio/">View All Projects <span aria-hidden="true">↗</span></a></div><ProjectGrid items={relatedProjects} /></div></section>}
+  {relatedProjects.length > 0 && <section class="section section-muted"><div class="wrap"><div class="section-heading heading-row"><h2>{t('Our Portfolio', 'معرض أعمالنا')}</h2><a class="text-link" href={link('/portfolio/')}>{t('View All Projects', 'شاهد جميع المشاريع')} <span aria-hidden="true">↗</span></a></div><ProjectGrid items={relatedProjects} /></div></section>}
   <QuoteBand href={quoteUrl} />
 </SiteLayout>

@@ -4,10 +4,14 @@ import Banner from '../../components/Banner.astro';
 import ServiceGrid from '../../components/ServiceGrid.astro';
 import Reasons from '../../components/Reasons.astro';
 import QuoteBand from '../../components/QuoteBand.astro';
+import { getLocale } from '../../data/locales.js';
+
+const { t } = getLocale(Astro.url);
+const title = t('Services', 'الخدمات');
 ---
-<SiteLayout title="Services" description="Explore ten Spotcolor services in Dubai, from digital printing, design, and signage to exhibitions, events, and branded gifts.">
-  <Banner title="Services" artwork="services" showTitle />
-  <section class="section section-services"><div class="wrap"><div class="section-heading"><h2>Explore Our Services</h2><p>Creative services, print production, and installation in Dubai.</p></div><ServiceGrid /></div></section>
+<SiteLayout title={title} description={t('Explore ten Spotcolor services in Dubai, from digital printing, design, and signage to exhibitions, events, and branded gifts.', 'خدمات سبوت كلر في دبي تشمل الطباعة الرقمية واللوحات الإعلانية وتجهيز أجنحة المعارض وإدارة الفعاليات والهدايا الدعائية المخصّصة.')}>
+  <Banner title={title} artwork="services" showTitle />
+  <section class="section section-services"><div class="wrap"><div class="section-heading"><h2>{t('Explore Our Services', 'تعرّف على خدماتنا')}</h2><p>{t('Creative services, print production, and installation in Dubai.', 'حلول التصميم والطباعة والإنتاج والتركيب في دبي.')}</p></div><ServiceGrid /></div></section>
   <Reasons />
   <QuoteBand />
 </SiteLayout>
