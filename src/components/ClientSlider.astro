@@ -1,0 +1,147 @@
+---
+import { getLocale } from '../data/locales.js';
+
+const { t } = getLocale(Astro.url);
+const clients = [
+  ['020', 'Expo Centre Sharjah', 'مركز إكسبو الشارقة'],
+  ['017', 'SteelFab', 'ستيل فاب'],
+  ['022', 'Buffalo Wild Wings', 'بافلو وايلد وينجز'],
+  ['024', 'Burger King', 'برجر كنج'],
+  ['029', 'Tahkeem', 'تحكيم'],
+  ['037', 'Dar Al Ber Society', 'جمعية دار البر'],
+];
+---
+<section class="section" aria-labelledby="clients-title" data-client-slider>
+  <div class="wrap">
+    <div class="section-heading clients-heading">
+      <h2 id="clients-title">{t('Our Clients', 'عملاؤنا')}</h2>
+      <button class="motion-toggle" type="button" aria-label={t('Pause logo slider', 'إيقاف حركة الشعارات مؤقتاً')} aria-pressed="false" aria-controls="client-logos"></button>
+    </div>
+    <div class="logo-viewport" id="client-logos">
+      <div class="logo-track">
+        {[false, true].map(duplicate => (
+          <ul class:list={['logo-group', { 'logo-group-copy': duplicate }]} role="list" aria-hidden={duplicate ? 'true' : undefined}>
+            {clients.map(([id, name, arabicName]) => (
+              <li>
+                <img src={`/media/client-${id}.webp`} alt={duplicate ? '' : t(name, arabicName)} width="190" height="100" loading="lazy" decoding="async" />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const slider = document.querySelector<HTMLElement>('[data-client-slider]');
+  const toggle = slider?.querySelector<HTMLButtonElement>('.motion-toggle');
+
+  if (slider && toggle) {
+    toggle.addEventListener('click', () => {
+      const paused = slider.toggleAttribute('data-paused');
+      toggle.setAttribute('aria-pressed', String(paused));
+    });
+    slider.setAttribute('data-ready', '');
+  }
+</script>
+
+<style>
+  .clients-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .motion-toggle {
+    display: none;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--navy);
+    background: white;
+  }
+
+  .motion-toggle:hover {
+    background: #e9f0fb;
+  }
+
+  .motion-toggle::before {
+    width: 12px;
+    height: 14px;
+    border-inline: 3px solid currentColor;
+    content: '';
+  }
+
+  .motion-toggle[aria-pressed='true']::before {
+    width: 0;
+    height: 0;
+    border: solid transparent;
+    border-width: 7px 0 7px 11px;
+    border-left-color: currentColor;
+    translate: 1px;
+  }
+
+  .logo-group {
+    --logo-gap: clamp(1.25rem, 3vw, 2.5rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--logo-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .logo-group-copy {
+    display: none;
+  }
+
+  .logo-group img {
+    width: clamp(135px, 16vw, 190px);
+    height: clamp(78px, 9vw, 100px);
+    max-width: none;
+    object-fit: contain;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-ready] .motion-toggle {
+      display: grid;
+    }
+
+    [data-ready] .logo-viewport {
+      overflow: hidden;
+      direction: ltr;
+    }
+
+    [data-ready] .logo-track {
+      display: flex;
+      width: max-content;
+      min-width: 200%;
+      animation: logo-scroll 32s linear infinite;
+    }
+
+    [data-ready] .logo-group {
+      display: flex;
+      flex: 1 0 auto;
+      flex-wrap: nowrap;
+      justify-content: space-around;
+      padding-inline: calc(var(--logo-gap) / 2);
+    }
+
+    [data-paused] .logo-track,
+    .logo-viewport:hover .logo-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes logo-scroll {
+      to { transform: translateX(-50%); }
+    }
+  }
+</style>
