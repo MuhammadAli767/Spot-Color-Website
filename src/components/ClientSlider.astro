@@ -11,17 +11,12 @@ const clients = [
   ['037', 'Dar Al Ber Society', 'جمعية دار البر'],
 ];
 ---
-<section class="section" aria-labelledby="clients-title" data-client-slider>
+<section class="section" aria-labelledby="clients-title">
   <div class="wrap">
-    <div class="section-heading clients-heading">
+    <div class="section-heading">
       <h2 id="clients-title">{t('Our Clients', 'عملاؤنا')}</h2>
-      <button class="motion-toggle" type="button" aria-controls="client-logos">
-        <span class="motion-icon" aria-hidden="true"></span>
-        <span class="pause-label">{t('Pause', 'إيقاف مؤقت')}</span>
-        <span class="play-label">{t('Play', 'تشغيل')}</span>
-      </button>
     </div>
-    <div class="logo-viewport" id="client-logos">
+    <div class="logo-viewport">
       <div class="logo-track">
         {[false, true].map(duplicate => (
           <ul class:list={['logo-group', { 'logo-group-copy': duplicate }]} role="list" aria-hidden={duplicate ? 'true' : undefined}>
@@ -37,70 +32,7 @@ const clients = [
   </div>
 </section>
 
-<script>
-  const slider = document.querySelector<HTMLElement>('[data-client-slider]');
-  const toggle = slider?.querySelector<HTMLButtonElement>('.motion-toggle');
-
-  if (slider && toggle) {
-    toggle.addEventListener('click', () => {
-      slider.toggleAttribute('data-paused');
-    });
-    slider.setAttribute('data-ready', '');
-  }
-</script>
-
 <style>
-  .clients-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .motion-toggle {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    gap: .45rem;
-    flex-shrink: 0;
-    min-height: 44px;
-    padding: .45rem .8rem;
-    border: 1px solid var(--line);
-    border-radius: 99px;
-    color: var(--navy);
-    background: white;
-    font-size: .9rem;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  .motion-toggle:hover {
-    background: #e9f0fb;
-  }
-
-  .motion-icon {
-    width: 12px;
-    height: 14px;
-    border-inline: 3px solid currentColor;
-  }
-
-  [data-paused] .motion-icon {
-    width: 0;
-    height: 0;
-    border: solid transparent;
-    border-width: 7px 0 7px 11px;
-    border-left-color: currentColor;
-  }
-
-  .play-label,
-  [data-paused] .pause-label {
-    display: none;
-  }
-
-  [data-paused] .play-label {
-    display: inline;
-  }
-
   .logo-group {
     --logo-gap: clamp(1.25rem, 3vw, 2.5rem);
     display: flex;
@@ -125,32 +57,24 @@ const clients = [
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    [data-ready] .motion-toggle {
-      display: inline-flex;
-    }
-
-    [data-ready] .logo-viewport {
+    .logo-viewport {
       overflow: hidden;
       direction: ltr;
     }
 
-    [data-ready] .logo-track {
+    .logo-track {
       display: flex;
       width: max-content;
       min-width: 200%;
       animation: logo-scroll 38s linear infinite;
     }
 
-    [data-ready] .logo-group {
+    .logo-group {
       display: flex;
       flex: 1 0 auto;
       flex-wrap: nowrap;
       justify-content: space-around;
       padding-inline: calc(var(--logo-gap) / 2);
-    }
-
-    [data-paused] .logo-track {
-      animation-play-state: paused;
     }
 
     @keyframes logo-scroll {
