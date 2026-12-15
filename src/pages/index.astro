@@ -9,19 +9,18 @@ import { projects } from '../data/work.js';
 import { getLocale } from '../data/locales.js';
 
 const { t, link, media, isArabic, quote } = getLocale(Astro.url);
+const heroImage = media(isArabic ? 'banner-services' : 'banner-home-trust');
 ---
-<SiteLayout description={t('Spotcolor is a Dubai design, printing, and branding company offering exhibition stands, signage, vehicle graphics, and creative services.', 'سبوت كلر لخدمات التصميم في دبي. نقدّم خدمات الطباعة الرقمية واللوحات الإعلانية وتجهيز أجنحة المعارض وتغليف المركبات وتصميم الهوية البصرية.')}>
+<SiteLayout socialImage={heroImage} description={t('Spotcolor is a Dubai design, printing, and branding company offering exhibition stands, signage, vehicle graphics, and creative services.', 'سبوت كلر لخدمات التصميم في دبي. نقدّم خدمات الطباعة الرقمية واللوحات الإعلانية وتجهيز أجنحة المعارض وتغليف المركبات وتصميم الهوية البصرية.')}>
   <section class="home-hero" aria-labelledby="page-title">
+    <img class="home-hero-banner" src={heroImage} width={t(1622, 1800)} height={t(649, 720)} alt={t('Trusted by happy clients across the UAE', 'موثوق به من قبل عملاء سعداء في جميع أنحاء الإمارات')} fetchpriority="high" />
     <div class="wrap home-hero-inner">
       <div class="home-hero-copy">
         <p class="home-hero-tagline">{t('Your Brand, Your Color, Our Expertise', 'علامتك التجارية بألوانها، وخبرتنا في تنفيذها')}</p>
         <h1 id="page-title">{t('Printing, Signage & Exhibition Stands in Dubai', 'الطباعة واللوحات الإعلانية وأجنحة المعارض في دبي')}</h1>
         <p class="home-hero-description">{t('Design, production, and installation for brands across the UAE.', 'خدمات التصميم والإنتاج والتركيب للشركات والعلامات التجارية في جميع أنحاء دولة الإمارات.')}</p>
-        <div class="actions"><a class="button button-white" href={link('/contact-us/#quote')}>{quote} <span aria-hidden="true">↗</span></a><a class="button button-inverse-outline" href={link('/portfolio/')}>{t('View Our Work', 'شاهد أعمالنا')}</a></div>
       </div>
-      <div class="home-hero-media">
-        <img src={isArabic ? media('banner-home') : media('digital-printing-feature')} width={t(950, 1800)} height={t(950, 720)} alt={t('Large-format printer producing a vivid sunflower print', 'الطباعة كبيرة الحجم بألوان زاهية')} fetchpriority="high" decoding="async" />
-      </div>
+      <div class="actions"><a class="button button-white" href={link('/contact-us/#quote')}>{quote} <span aria-hidden="true">↗</span></a><a class="button button-inverse-outline" href={link('/portfolio/')}>{t('View Our Work', 'شاهد أعمالنا')}</a></div>
     </div>
   </section>
   <section class="section section-services">

@@ -5,7 +5,7 @@ import '@fontsource/poppins/latin-700.css';
 import '@fontsource-variable/inter';
 import '../styles/site.css';
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, socialImage } = Astro.props;
 const { t, link, lang, dir, media, path, navigation, services, quote, companyName, address } = getLocale(Astro.url);
 const brandTitle = t('Spotcolor Dubai', 'سبوت كلر دبي');
 const pageTitle = title ? `${title} | ${brandTitle}` : t('Spotcolor Dubai | Design, Printing & Branding', 'سبوت كلر دبي | التصميم والطباعة والهوية البصرية');
@@ -28,7 +28,7 @@ const languages = [['en', 'English', englishPath], [arabicLanguage, 'العرب�
     <link rel="icon" href="/media/favicon.png" type="image/png" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(media('banner-home'), Astro.site)} />
+    <meta property="og:image" content={new URL(socialImage ?? media('banner-home'), Astro.site)} />
   </head>
   <body>
     <a class="skip-link" href="#main">{t('Skip to content', 'انتقل إلى المحتوى')}</a>
