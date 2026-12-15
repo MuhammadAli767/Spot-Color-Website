@@ -11,7 +11,7 @@ if (endpoint && !URL.canParse(endpoint)) throw new Error('PUBLIC_QUOTE_ENDPOINT 
 if (endpoint && new URL(endpoint).protocol !== 'https:') throw new Error('PUBLIC_QUOTE_ENDPOINT must use HTTPS');
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.address)}`;
 ---
-<SiteLayout title={title} description={t('Contact Spotcolor Dubai for design, printing, and branding enquiries or request a project quote.', 'تواصل مع فريق سبوت كلر في دبي للاستفسار عن خدمات التصميم والطباعة والهوية البصرية أو لطلب عرض سعر.')}>
+<SiteLayout title={title} description={t('Contact Spotcolor for design, printing, and branding enquiries or request a project quote.', 'تواصل مع فريق سبوت كلر للاستفسار عن خدمات التصميم والطباعة والهوية البصرية أو لطلب عرض سعر.')}>
   <Banner title={title} artwork="contact" />
   <section class="section contact-section"><div class="wrap contact-grid">
     <div class="contact-copy">

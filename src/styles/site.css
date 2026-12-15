@@ -72,7 +72,11 @@ p + p { margin-top: .8em; }
 .text-link:hover, .service-card:hover .text-link, .blog-card a:hover .text-link { text-decoration: underline; text-underline-offset: .23em; }
 
 .banner { position: relative; background: var(--deep); color: white; }
-.banner-image { width: 100%; height: clamp(150px, 20vw, 330px); object-fit: cover; }
+.banner-image {
+    width: 167%;
+    height: clamp(156px, 24vw, 405px);
+    object-fit: cover;
+}
 .banner-plain { padding-block: clamp(2.7rem, 6vw, 5rem); }
 .banner h1 { color: white; text-transform: uppercase; }
 .banner p { max-width: 61ch; margin-top: 1rem; color: #dbe6fa; font-size: 1.08rem; }
@@ -108,7 +112,7 @@ p + p { margin-top: .8em; }
 .service-card h3 { text-transform: uppercase; }
 .service-card p { margin: .42em 0 .55em; color: var(--muted); font-size: clamp(.88rem, 1.23vw, 1rem); }
 .reasons { background: #092554; color: #edf3ff; }
-.reasons-inner, .values-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.reasons-inner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .reasons-inner { padding-block: clamp(1.6rem, 3vw, 2.7rem); }
 .reason { padding-inline: clamp(1rem, 3vw, 2.15rem); border-inline-start: 1px solid #ffffff38; }
 .reason:first-child { padding-inline-start: 0; border: 0; }
@@ -122,8 +126,23 @@ p + p { margin-top: .8em; }
 .breadcrumbs { display: flex; gap: .65rem; padding-block: .85rem; color: var(--muted); font-size: .91rem; }
 .breadcrumbs a { color: var(--navy); }
 .offerings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem 1.3rem; margin: 1.3rem 0; padding-inline-start: 1.15rem; }
-.values-grid { gap: 1.8rem; }
-.values-grid h2 { margin-bottom: .5em; font-size: clamp(1.45rem, 2.7vw, 2rem); }
+.about-banner img { width: 100%; height: auto; }
+.about-banner-localized { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); align-items: center; background: #00566d; }
+.about-banner-heading { padding: clamp(.65rem, 2vw, 2rem) clamp(.75rem, 5vw, 5rem); }
+.about-banner-heading h1 { color: white; font-size: clamp(1.15rem, 4.2vw, 4rem); }
+.about-banner-localized .about-banner-art { overflow: hidden; direction: ltr; }
+.about-banner-localized .about-banner-art img { width: 160%; max-width: none; margin-left: -60%; }
+
+.principles-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.2rem, 3vw, 2.4rem);
+  padding-block-start: clamp(1.2rem, 2.5vw, 2rem);
+  border-block-start: 2px solid var(--cyan);
+}
+
+.principle + .principle { padding-inline-start: clamp(1.2rem, 3vw, 2.4rem); border-inline-start: 1px solid var(--line); }
+.principle h2 { margin-bottom: .45rem; font-size: clamp(1.35rem, 2.4vw, 1.95rem); }
 .team img { width: 100%; height: auto; border-radius: 12px; }
 
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.85rem, 2.5vw, 1.65rem); }
@@ -214,7 +233,8 @@ p + p { margin-top: .8em; }
 }
 @media (max-width: 720px) {
   .quote-band-inner { flex-direction: column; align-items: flex-start; }
-  .home-hero-inner, .service-grid, .split, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .home-hero-inner, .service-grid, .split, .contact-grid, .principles-summary { grid-template-columns: minmax(0, 1fr); }
+  .principle + .principle { padding-inline-start: 0; padding-block-start: 1.2rem; border-inline-start: 0; border-block-start: 1px solid var(--line); }
   .feature-image { max-width: 510px; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .banner-image { height: auto; aspect-ratio: 4 / 1; object-fit: contain; }
@@ -224,7 +244,7 @@ p + p { margin-top: .8em; }
   .topbar-inner { padding-block: .3rem; }
   .topbar-links { font-size: .79rem; gap: .15rem .75rem; }
   .topbar-social { display: none; }
-  .reasons-inner, .values-grid, .project-grid, .form-fields { grid-template-columns: minmax(0, 1fr); }
+  .reasons-inner, .project-grid, .form-fields { grid-template-columns: minmax(0, 1fr); }
   .reason, .reason:first-child { padding: .85rem 0; border: 0; }
   .reason + .reason { border-top: 1px solid #ffffff38; }
   .reason-icon { margin-bottom: .3rem; }

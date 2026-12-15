@@ -1,25 +1,50 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import Banner from '../components/Banner.astro';
 import Reasons from '../components/Reasons.astro';
 import QuoteBand from '../components/QuoteBand.astro';
 import { getLocale } from '../data/locales.js';
 
-const { t, media } = getLocale(Astro.url);
+const { t, media, isArabic } = getLocale(Astro.url);
 const title = t('About Us', 'من نحن');
+const banner = '/media/banner-about-brand.webp';
+const bannerTitle = t('Why brands choose Spot Color', 'لماذا تختار العلامات التجارية سبوت كلر؟');
+const bannerLine = t('Because we don’t just design, we define.', 'نصمّم هويتك ونبرز ما يميّز علامتك التجارية.');
+const bannerDescription = t('We combine strategy, artistry, and craftsmanship to ensure every project reflects the essence of your brand.', 'نجمع بين التخطيط والإبداع ودقّة التنفيذ ليعكس كل مشروع جوهر علامتك التجارية.');
 ---
-<SiteLayout title={title} description={t('Learn about Spot Color Design Service and our creative advertising, design, and production team in Dubai.', 'تعرّف على سبوت كلر لخدمات التصميم في دبي وفريقنا المتخصّص في الإعلان والهوية البصرية والإنتاج.')}>
-  <Banner title={title} artwork="about" showTitle />
+<SiteLayout title={title} description={t('Learn about Spot Color Design Service and our creative advertising, design, and production team.', 'تعرّف على سبوت كلر لخدمات التصميم وفريقنا المتخصّص في الإعلان والهوية البصرية والإنتاج.')}>
+  <section class:list={['about-banner', { 'about-banner-localized': isArabic }]} aria-labelledby="page-title">
+    <div class:list={['about-banner-heading', { 'visually-hidden': !isArabic }]}><h1 id="page-title">{title}</h1></div>
+    <div class="about-banner-art">
+      <img src={banner} width="1600" height="312" alt={t('The Spotcolor logo and team members in branded shirts', 'شعار سبوت كلر وأعضاء الفريق بقمصان تحمل هوية الشركة')} fetchpriority="high" />
+    </div>
+  </section>
   <section class="section"><div class="wrap split">
     <img class="feature-image" src={media('about-feature')} width="600" height={t(520, 600)} alt={t('Spotcolor brand artwork featuring Dubai', 'تصميم لسبوت كلر يبرز مدينة دبي')} loading="lazy" />
-    <div><h2>{t('Who We Are', 'من نحن')}</h2><p class="lead">{t('Spot Color Design Service is a creative advertising and branding company based in Dubai, UAE.', 'سبوت كلر لخدمات التصميم شركة مقرّها دبي، متخصّصة في الإعلان والتصميم والهوية البصرية.')}</p><p>{t('We specialize in large-format digital printing, exhibition stand design and fabrication, event management, 2D and 3D signage, vehicle graphics, AI-powered generative design, and customized promotional gift items.', 'نتخصص في الطباعة الرقمية كبيرة الحجم، وتصميم أجنحة المعارض وتصنيعها، وإدارة الفعاليات، واللوحات الإعلانية ثنائية وثلاثية الأبعاد، وتغليف المركبات، والتصميم بالذكاء الاصطناعي، والهدايا الدعائية المخصّصة.')}</p><p>{t('We work with businesses of all sizes to build strong brand identities, enhance market presence, and deliver impactful brand experiences. From concept to execution, our team transforms ideas into high-quality visuals across the UAE and beyond.', 'نتعاون مع الشركات على اختلاف أحجامها لتطوير هوياتها البصرية وتعزيز حضورها في السوق. ونتولّى تنفيذ المشاريع من وضع التصوّر الأولي إلى الإنتاج، في دولة الإمارات وخارجها.')}</p></div>
+    <div>
+      <h2>{bannerTitle}</h2>
+      <p class="lead"><strong>{bannerLine}</strong> {bannerDescription}</p>
+      <p><strong>{t('Spot Color Design Service is a creative advertising and branding company based in the UAE.', 'سبوت كلر لخدمات التصميم شركة مقرّها في دولة الإمارات، متخصّصة في الإعلان والتصميم والهوية البصرية.')}</strong></p>
+      <p>{t('We specialize in large-format digital printing, exhibition stand design and fabrication, event management, 2D and 3D signage, vehicle graphics, AI-powered generative design, and customized promotional gift items.', 'نتخصص في الطباعة الرقمية كبيرة الحجم، وتصميم أجنحة المعارض وتصنيعها، وإدارة الفعاليات، واللوحات الإعلانية ثنائية وثلاثية الأبعاد، وتغليف المركبات، والتصميم بالذكاء الاصطناعي، والهدايا الدعائية المخصّصة.')}</p>
+      <p>{t('We work with businesses of all sizes to build strong brand identities, enhance market presence, and deliver impactful brand experiences. From concept to execution, our team transforms ideas into high-quality visuals across the UAE and beyond.', 'نتعاون مع الشركات على اختلاف أحجامها لتطوير هوياتها البصرية وتعزيز حضورها في السوق. ونتولّى تنفيذ المشاريع من وضع التصوّر الأولي إلى الإنتاج، في دولة الإمارات وخارجها.')}</p>
+    </div>
   </div></section>
   <Reasons />
-  <section class="section section-muted"><div class="wrap values-grid">
-    <div><h2>{t('Vision', 'رؤيتنا')}</h2><p>{t('To redefine the boundaries of creativity in the region and become the UAE’s most trusted partner for design, printing, and brand experiences that inspire, engage, and elevate.', 'أن نكون الشريك الذي تثق به الشركات في دولة الإمارات لتنفيذ مشاريع التصميم والطباعة وإبراز هوياتها البصرية.')}</p></div>
-    <div><h2>{t('Mission', 'رسالتنا')}</h2><p>{t('To empower brands through intelligent design, innovative print technology, and strategic storytelling, creating connections that last beyond the first impression.', 'أن نساعد الشركات على التواصل مع جمهورها من خلال تصميم مدروس وتقنيات طباعة حديثة ورسائل تعبّر عن هويتها.')}</p></div>
-    <div><h2>{t('Values', 'قيمنا')}</h2><p>{t('We combine creativity, quality, and purposeful innovation to deliver impactful design and print solutions.', 'نلتزم بجودة التنفيذ ودقّة التفاصيل، ونختار أسلوب التصميم والطباعة بما يخدم هدف كل مشروع.')}</p></div>
-  </div></section>
+  <section class="section section-muted" aria-label={t('Vision, mission and values', 'الرؤية والرسالة والقيم')}>
+    <div class="wrap principles-summary">
+      <section class="principle">
+        <h2>{t('Vision', 'رؤيتنا')}</h2>
+        <p>{t('To redefine the boundaries of creativity in the region and become the UAE’s most trusted partner for design, printing, and brand experiences that inspire, engage, and elevate.', 'أن نكون الشريك الذي تثق به الشركات في دولة الإمارات لتنفيذ مشاريع التصميم والطباعة وإبراز هوياتها البصرية.')}</p>
+      </section>
+      <section class="principle">
+        <h2>{t('Mission', 'رسالتنا')}</h2>
+        <p>{t('To empower brands through intelligent design, innovative print technology, and strategic storytelling, creating connections that last beyond the first impression.', 'أن نساعد الشركات على التواصل مع جمهورها من خلال تصميم مدروس وتقنيات طباعة حديثة ورسائل تعبّر عن هويتها.')}</p>
+      </section>
+      <section class="principle">
+        <h2>{t('Values', 'قيمنا')}</h2>
+        <p>{t('We combine creativity, quality, and purposeful innovation to deliver impactful design and print solutions.', 'نلتزم بجودة التنفيذ ودقّة التفاصيل، ونختار أسلوب التصميم والطباعة بما يخدم هدف كل مشروع.')}</p>
+      </section>
+    </div>
+  </section>
   <section class="section"><div class="wrap team"><div class="section-heading"><h2>{t('Meet the Team', 'تعرّف على فريقنا')}</h2></div><img src="/media/team.webp" width="1000" height="260" alt={t('Group portraits of the Spotcolor team', 'صور لأعضاء فريق سبوت كلر')} loading="lazy" /></div></section>
   <QuoteBand />
 </SiteLayout>

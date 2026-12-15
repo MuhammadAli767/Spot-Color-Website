@@ -10,7 +10,7 @@ const { t, category } = getLocale(Astro.url);
 const title = t('Portfolio', 'أعمالنا');
 const categories = [...new Set(projects.map(project => project.category))];
 ---
-<SiteLayout title={title} description={t('See selected Spotcolor projects in Dubai including exhibition displays, print, signage, vehicle graphics, and brand identity.', 'تصفّح نماذج من مشاريع سبوت كلر في دبي في تجهيز المعارض والطباعة واللوحات الإعلانية وتغليف المركبات والهوية البصرية.')}>
+<SiteLayout title={title} description={t('See selected Spotcolor projects, including exhibition displays, print, signage, vehicle graphics, and brand identity.', 'تصفّح نماذج من مشاريع سبوت كلر في تجهيز المعارض والطباعة واللوحات الإعلانية وتغليف المركبات والهوية البصرية.')}>
   <Banner title={title} artwork="portfolio" />
   <section class="section section-muted"><div class="wrap">
     <div class="section-heading"><h2>{t('Selected Work', 'مختارات من أعمالنا')}</h2></div>

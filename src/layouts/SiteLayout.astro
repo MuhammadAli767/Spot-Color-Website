@@ -7,8 +7,8 @@ import '../styles/site.css';
 
 const { title, description, noindex = false, socialImage } = Astro.props;
 const { t, link, lang, dir, media, path, navigation, services, quote, companyName, address } = getLocale(Astro.url);
-const brandTitle = t('Spotcolor Dubai', 'سبوت كلر دبي');
-const pageTitle = title ? `${title} | ${brandTitle}` : t('Spotcolor Dubai | Design, Printing & Branding', 'سبوت كلر دبي | التصميم والطباعة والهوية البصرية');
+const brandTitle = t('Spotcolor', 'سبوت كلر');
+const pageTitle = title ? `${title} | ${brandTitle}` : t('Spotcolor | Design, Printing & Branding', 'سبوت كلر | التصميم والطباعة والهوية البصرية');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const englishPath = noindex ? '/404.html' : path;
 const arabicPath = noindex ? '/ar/404/' : `/ar${path}`;
@@ -74,7 +74,7 @@ const languages = [['en', 'English', englishPath], [arabicLanguage, 'العرب�
       <div class="wrap footer-grid">
         <div>
           <a class="footer-brand" href={link('/')}><img src="/media/logo.webp" width="190" height="48" alt={companyName} loading="lazy" /></a>
-          <p>{t('Design, printing, and branding services in Dubai.', 'خدمات التصميم والطباعة والهوية البصرية في دبي.')}</p>
+          <p>{t('Design, printing, and branding services.', 'خدمات التصميم والطباعة والهوية البصرية.')}</p>
         </div>
         <div><h2>{t('Explore', 'تصفّح الموقع')}</h2><ul>{navigation.slice(1).map(([name, href]) => <li><a href={href}>{name}</a></li>)}</ul></div>
         <div><h2>{t('Contact', 'التواصل')}</h2><address>{address}</address><ul><li><a dir="ltr" href={`tel:${company.phoneLink}`}>{company.phone}</a></li><li><a dir="ltr" href={`mailto:${company.email}`}>{company.email}</a></li><li><a href={company.instagram}>{t('Instagram', 'إنستغرام')}</a></li></ul></div>

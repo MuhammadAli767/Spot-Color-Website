@@ -1,14 +1,22 @@
 ---
 import { getLocale } from '../data/locales.js';
 
-const { title, artwork, subtitle, showTitle = false } = Astro.props;
+const { title, artwork, artworkSize, subtitle, showTitle = false } = Astro.props;
 const { banner, isArabic } = getLocale(Astro.url);
 const image = banner(artwork);
+const naturalSize = !isArabic && artworkSize;
+const [width, height] = isArabic
+  ? artwork === 'services' ? [1800, 720] : [2898, 566]
+  : artworkSize ?? [];
 ---
 <section class:list={['banner', { 'banner-plain': !image, 'banner-captioned': image && showTitle && !isArabic, 'banner-localized-caption': image && showTitle && isArabic }]} aria-labelledby="page-title">
-  {image && <img class="banner-image" src={image} alt="" width={isArabic ? artwork === 'services' ? 1800 : 2898 : undefined} height={isArabic ? artwork === 'services' ? 720 : 566 : undefined} fetchpriority="high" decoding="async" />}
+  {image && <img class:list={['banner-image', { 'banner-image-native': naturalSize }]} src={image} alt="" width={width} height={height} fetchpriority="high" decoding="async" />}
   <div class:list={['wrap', { 'visually-hidden': image && !showTitle }]}>
     <h1 id="page-title">{title}</h1>
     {subtitle && <p>{subtitle}</p>}
   </div>
 </section>
+
+<style>
+  .banner-image-native { width: 100%; height: auto; aspect-ratio: auto; }
+</style>

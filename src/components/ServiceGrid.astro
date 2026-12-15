@@ -1,12 +1,32 @@
 ---
 import { getLocale } from '../data/locales.js';
-const { t, link, media, services } = getLocale(Astro.url);
+const { t, link, media, services, isArabic } = getLocale(Astro.url);
 ---
 <div class="service-grid">
-  {services.map(service => (
-    <a class="service-card" href={link(`/services/${service.slug}/`)}>
-      <img src={media(service.image)} alt="" width="360" height={t(240, 360)} loading="lazy" decoding="async" />
-      <div class="service-card-copy"><h3>{service.name}</h3><p>{service.summary}</p><span class="text-link">{t('Explore service', 'تفاصيل الخدمة')} <span aria-hidden="true">↗</span></span></div>
-    </a>
-  ))}
+  {services.map(service => {
+    const image = media(isArabic ? service.image : service.cardImage ?? service.image);
+    const landscape = service.slug === 'customized-gift-items';
+    return (
+      <a class="service-card" href={link(`/services/${service.slug}/`)}>
+        <div class:list={['service-card-art', { 'service-card-art-landscape': landscape }]} style={landscape ? `--artwork: url("${image}")` : undefined}>
+          <img src={image} alt="" width="360" height="360" loading="lazy" decoding="async" />
+        </div>
+        <div class="service-card-copy"><h3>{service.name}</h3><p>{service.summary}</p><span class="text-link">{t('Explore service', 'تفاصيل الخدمة')} <span aria-hidden="true">↗</span></span></div>
+      </a>
+    );
+  })}
 </div>
+
+<style>
+  .service-card-art { aspect-ratio: 1; overflow: hidden; border-radius: 7px; }
+  .service-card-art-landscape { position: relative; isolation: isolate; }
+  .service-card-art-landscape::before {
+    position: absolute;
+    z-index: -1;
+    inset: -14px;
+    background: var(--artwork) center / cover;
+    filter: blur(11px) brightness(.8);
+    content: '';
+  }
+  .service-card-art-landscape img { background: transparent; border-radius: 0; }
+</style>

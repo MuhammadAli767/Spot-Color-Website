@@ -6,12 +6,23 @@ import Reasons from '../../components/Reasons.astro';
 import QuoteBand from '../../components/QuoteBand.astro';
 import { getLocale } from '../../data/locales.js';
 
-const { t } = getLocale(Astro.url);
+const { t, isArabic, media } = getLocale(Astro.url);
 const title = t('Services', 'الخدمات');
 ---
-<SiteLayout title={title} description={t('Explore ten Spotcolor services in Dubai, from digital printing, design, and signage to exhibitions, events, and branded gifts.', 'خدمات سبوت كلر في دبي تشمل الطباعة الرقمية واللوحات الإعلانية وتجهيز أجنحة المعارض وإدارة الفعاليات والهدايا الدعائية المخصّصة.')}>
-  <Banner title={title} artwork="services" showTitle />
-  <section class="section section-services"><div class="wrap"><div class="section-heading"><h2>{t('Explore Our Services', 'تعرّف على خدماتنا')}</h2><p>{t('Creative services, print production, and installation in Dubai.', 'حلول التصميم والطباعة والإنتاج والتركيب في دبي.')}</p></div><ServiceGrid /></div></section>
+<SiteLayout title={title} description={t('Explore ten Spotcolor services, from digital printing, design, and signage to exhibitions, events, and branded gifts.', 'خدمات سبوت كلر تشمل الطباعة الرقمية واللوحات الإعلانية وتجهيز أجنحة المعارض وإدارة الفعاليات والهدايا الدعائية المخصّصة.')}>
+  {isArabic ? (
+    <Banner title={title} artwork="services" showTitle />
+  ) : (
+    <section aria-labelledby="page-title">
+      <h1 id="page-title" class="visually-hidden">{title}</h1>
+      <img class="services-overview-banner" src={media('banner-services')} width="1600" height="312" alt="A large-format printer alongside icons for Spotcolor’s services" fetchpriority="high" />
+    </section>
+  )}
+  <section class="section section-services"><div class="wrap"><div class="section-heading"><h2>{t('Explore Our Services', 'تعرّف على خدماتنا')}</h2><p><strong>{t('Creative services, print production, and installation.', 'حلول التصميم والطباعة والإنتاج والتركيب.')}</strong></p></div><ServiceGrid /></div></section>
   <Reasons />
   <QuoteBand />
 </SiteLayout>
+
+<style>
+  .services-overview-banner { width: 100%; height: auto; }
+</style>

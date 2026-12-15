@@ -11,13 +11,13 @@ import { getLocale } from '../data/locales.js';
 const { t, link, media, isArabic, quote } = getLocale(Astro.url);
 const heroImage = media(isArabic ? 'banner-services' : 'banner-home-trust');
 ---
-<SiteLayout socialImage={heroImage} description={t('Spotcolor is a Dubai design, printing, and branding company offering exhibition stands, signage, vehicle graphics, and creative services.', 'سبوت كلر لخدمات التصميم في دبي. نقدّم خدمات الطباعة الرقمية واللوحات الإعلانية وتجهيز أجنحة المعارض وتغليف المركبات وتصميم الهوية البصرية.')}>
+<SiteLayout socialImage={heroImage} description={t('Spotcolor is a design, printing, and branding company offering exhibition stands, signage, vehicle graphics, and creative services.', 'سبوت كلر لخدمات التصميم. نقدّم خدمات الطباعة الرقمية واللوحات الإعلانية وتجهيز أجنحة المعارض وتغليف المركبات وتصميم الهوية البصرية.')}>
   <section class="home-hero" aria-labelledby="page-title">
     <img class="home-hero-banner" src={heroImage} width={t(1622, 1800)} height={t(649, 720)} alt={t('Trusted by happy clients across the UAE', 'موثوق به من قبل عملاء سعداء في جميع أنحاء الإمارات')} fetchpriority="high" />
     <div class="wrap home-hero-inner">
       <div class="home-hero-copy">
         <p class="home-hero-tagline">{t('Your Brand, Your Color, Our Expertise', 'علامتك التجارية بألوانها، وخبرتنا في تنفيذها')}</p>
-        <h1 id="page-title">{t('Printing, Signage & Exhibition Stands in Dubai', 'الطباعة واللوحات الإعلانية وأجنحة المعارض في دبي')}</h1>
+        <h1 id="page-title">{t('Printing, Signage & Exhibition Stands', 'الطباعة واللوحات الإعلانية وأجنحة المعارض')}</h1>
         <p class="home-hero-description">{t('Design, production, and installation for brands across the UAE.', 'خدمات التصميم والإنتاج والتركيب للشركات والعلامات التجارية في جميع أنحاء دولة الإمارات.')}</p>
       </div>
       <div class="actions"><a class="button button-white" href={link('/contact-us/#quote')}>{quote} <span aria-hidden="true">↗</span></a><a class="button button-inverse-outline" href={link('/portfolio/')}>{t('View Our Work', 'شاهد أعمالنا')}</a></div>
@@ -33,7 +33,7 @@ const heroImage = media(isArabic ? 'banner-services' : 'banner-home-trust');
   <section class="section">
     <div class="wrap split">
       <img class="feature-image" src={media('about-feature')} width="600" height={t(520, 600)} alt={t('Spotcolor brand artwork featuring Dubai', 'تصميم لسبوت كلر يبرز مدينة دبي')} loading="lazy" />
-      <div><h2>{t('Who We Are', 'من نحن')}</h2><p class="lead">{t('Spot Color Design Service is a creative advertising and branding company based in Dubai, UAE.', 'سبوت كلر لخدمات التصميم شركة مقرّها دبي، متخصّصة في الإعلان والتصميم والهوية البصرية.')}</p><p>{t('We work with businesses of all sizes to build strong brand identities and deliver memorable experiences. Our team takes projects from concept through design and production.', 'نعمل مع الشركات على اختلاف أحجامها لتطوير هوياتها البصرية وإبراز حضورها. ويتولّى فريقنا تنفيذ المشروع من الفكرة والتصميم إلى الإنتاج.')}</p><a class="text-link" href={link('/about-us/')}>{t('About Spotcolor', 'عن سبوت كلر')} <span aria-hidden="true">↗</span></a></div>
+      <div><h2>{t('Who We Are', 'من نحن')}</h2><p class="lead"><strong>{t('Spot Color Design Service is a creative advertising and branding company based in the UAE.', 'سبوت كلر لخدمات التصميم شركة مقرّها في دولة الإمارات، متخصّصة في الإعلان والتصميم والهوية البصرية.')}</strong></p><p>{t('We work with businesses of all sizes to build strong brand identities and deliver memorable experiences. Our team takes projects from concept through design and production.', 'نعمل مع الشركات على اختلاف أحجامها لتطوير هوياتها البصرية وإبراز حضورها. ويتولّى فريقنا تنفيذ المشروع من الفكرة والتصميم إلى الإنتاج.')}</p><a class="text-link" href={link('/about-us/')}>{t('About Spotcolor', 'عن سبوت كلر')} <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>
   <section class="section section-muted">
