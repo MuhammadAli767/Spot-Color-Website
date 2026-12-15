@@ -109,6 +109,8 @@ p + p { margin-top: .8em; }
 .service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.2rem, 3vw, 3rem); border-top: 1px solid var(--line); }
 .service-card { display: grid; grid-template-columns: minmax(102px, 39%) minmax(0, 1fr); align-items: center; gap: clamp(.8rem, 1.85vw, 1.55rem); padding-block: clamp(1rem, 2vw, 1.65rem); border-bottom: 1px solid var(--line); text-decoration: none; }
 .service-card img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 7px; background: #e4e9ee; }
+.service-card-art { aspect-ratio: 1; overflow: hidden; border-radius: 7px; }
+.service-card img.service-card-art-fill { object-fit: cover; }
 .service-card h3 { text-transform: uppercase; }
 .service-card p { margin: .42em 0 .55em; color: var(--muted); font-size: clamp(.88rem, 1.23vw, 1rem); }
 .reasons { background: #092554; color: #edf3ff; }
