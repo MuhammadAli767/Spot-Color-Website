@@ -4,11 +4,13 @@ import Banner from '../components/Banner.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
 import QuoteBand from '../components/QuoteBand.astro';
 import { projects } from '../data/work.js';
+import { portfolioProjects } from '../data/portfolio-photos.js';
 import { getLocale } from '../data/locales.js';
 
 const { t, category } = getLocale(Astro.url);
 const title = t('Portfolio', 'أعمالنا');
-const categories = [...new Set(projects.map(project => project.category))];
+const items = [...portfolioProjects, ...projects];
+const categories = [...new Set([...projects, ...portfolioProjects].map(project => project.category))];
 ---
 <SiteLayout title={title} description={t('See selected Spotcolor projects, including exhibition displays, print, signage, vehicle graphics, and brand identity.', 'تصفّح نماذج من مشاريع سبوت كلر في تجهيز المعارض والطباعة واللوحات الإعلانية وتغليف المركبات والهوية البصرية.')}>
   <Banner title={title} artwork="portfolio" />
@@ -19,7 +21,7 @@ const categories = [...new Set(projects.map(project => project.category))];
       {categories.map(name => <button type="button" data-filter={name} aria-pressed="false">{category(name)}</button>)}
     </div>
     <p class="visually-hidden" role="status" data-project-status></p>
-    <ProjectGrid items={projects} featured />
+    <ProjectGrid items={items} featured />
   </div></section>
   <QuoteBand />
 </SiteLayout>

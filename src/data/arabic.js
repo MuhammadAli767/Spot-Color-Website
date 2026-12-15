@@ -76,7 +76,7 @@ export const projectTitles = {
   'vehicle-wrap': 'تغليف مركبة بهوية العلامة',
   'storefront-signage': 'لوحات واجهة متجر',
   'retail-campaign': 'مواد دعائية لحملة متجر',
-  'brand-stationery': 'قرطاسية بهوية العلامة',
+  'brand-stationery': 'تغليف مجموعة صندوق المعرفة',
   'event-stage': 'لوحات ومطبوعات قاعة المعرض',
   'vehicle-branding': 'تطبيق هوية العلامة على مركبة',
   'illuminated-sign': 'لوحة خارجية مضيئة',
@@ -92,6 +92,7 @@ export const projectCategories = {
   Signage: 'اللوحات الإعلانية',
   'Print & displays': 'المطبوعات ومواد العرض',
   'Branding & design': 'الهوية البصرية والتصميم',
+  'Production & installation': 'الإنتاج والتركيب',
 };
 
 export const postTranslations = {

@@ -42,6 +42,6 @@ export function getLocale(url) {
     })),
     services: isArabic ? services.map(service => ({ ...service, ...serviceTranslations[service.slug] })) : services,
     posts: isArabic ? posts.map(post => ({ ...post, ...postTranslations[post.slug] })) : posts,
-    projectTitle: (project) => t(project.title, projectTitles[project.slug]),
+    projectTitle: (project) => t(project.title, project.arabicTitle ?? projectTitles[project.slug]),
   };
 }

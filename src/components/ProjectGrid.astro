@@ -2,41 +2,176 @@
 import { getLocale } from '../data/locales.js';
 
 const { items, featured = false } = Astro.props;
-const { t, category, projectTitle } = getLocale(Astro.url);
+const { t, category, projectTitle, lang } = getLocale(Astro.url);
+const counts = new Intl.NumberFormat(lang);
 ---
-<div class:list={['project-grid', { 'project-grid-featured': featured }]} data-project-grid>
-  {items.map(project => (
-    <article class="project-card" data-category={project.category}>
-      <a class="project-link" href={`/media/project-${project.slug}.webp`} data-project-link>
-        <div class="project-media"><img src={`/media/project-${project.slug}.webp`} width="600" height="420" alt="" loading="lazy" decoding="async" /></div>
-        <div class="project-caption"><div><p>{category(project.category)}</p><h3>{projectTitle(project)}</h3></div><span class="project-arrow" aria-hidden="true">↗</span></div>
-      </a>
-    </article>
-  ))}
+<div data-project-gallery>
+  <div class:list={['project-grid', { 'project-grid-featured': featured }]} data-project-grid>
+    {items.map(project => {
+      const photos = project.photos ?? [`/media/project-${project.slug}.webp`];
+      const count = counts.format(photos.length);
+      return (
+        <article class="project-card" data-category={project.category}>
+          <a class="project-link" href={photos[0]} data-project-link data-project-photos={photos.length > 1 ? JSON.stringify(photos) : undefined}>
+            <div class:list={['project-media', { 'project-media-portrait': project.portraitCover }]}><img src={photos[0]} width="600" height="420" alt="" loading="lazy" decoding="async" /></div>
+            <div class="project-caption">
+              <div>
+                <p>{category(project.category)}</p>
+                <h3>{projectTitle(project)}</h3>
+                {photos.length > 1 && <span class="project-photo-count">{t(`${count} photos`, `عدد الصور: ${count}`)}</span>}
+              </div>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </article>
+      );
+    })}
+  </div>
+  <dialog class="project-dialog" aria-label={t('Project image', 'صورة المشروع')} data-project-dialog>
+    <form method="dialog"><button type="submit" class="button button-white" aria-label={t('Close project image', 'إغلاق صورة المشروع')}>{t('Close', 'إغلاق')} ×</button></form>
+    <div class="project-gallery-stage" data-gallery-stage>
+      <button class="project-gallery-arrow" type="button" aria-label={t('Previous photo', 'الصورة السابقة')} data-gallery-previous hidden>{t('‹', '›')}</button>
+      <div class="project-gallery-stack">
+        <div class="project-gallery-preview preview-far-start" data-gallery-offset="-2" aria-hidden="true" hidden><img alt="" /></div>
+        <button class="project-gallery-preview preview-start" data-gallery-offset="-1" type="button" aria-label={t('Open previous preview', 'عرض معاينة الصورة السابقة')} hidden><img alt="" /></button>
+        <img class="project-gallery-current" data-gallery-image alt="" />
+        <button class="project-gallery-preview preview-end" data-gallery-offset="1" type="button" aria-label={t('Open next preview', 'عرض معاينة الصورة التالية')} hidden><img alt="" /></button>
+        <div class="project-gallery-preview preview-far-end" data-gallery-offset="2" aria-hidden="true" hidden><img alt="" /></div>
+      </div>
+      <button class="project-gallery-arrow" type="button" aria-label={t('Next photo', 'الصورة التالية')} data-gallery-next hidden>{t('›', '‹')}</button>
+    </div>
+    <p data-gallery-caption></p>
+    <span class="visually-hidden" role="status" data-gallery-count hidden></span>
+  </dialog>
 </div>
-<dialog class="project-dialog" aria-label={t('Project image', 'صورة المشروع')} data-project-dialog>
-  <form method="dialog"><button type="submit" class="button button-white" aria-label={t('Close project image', 'إغلاق صورة المشروع')}>{t('Close', 'إغلاق')} ×</button></form>
-  <img alt="" />
-  <p></p>
-</dialog>
 <script>
-  const dialog = document.querySelector('[data-project-dialog]');
-  if (dialog instanceof HTMLDialogElement && typeof dialog.showModal === 'function') {
-    const image = dialog.querySelector('img');
-    const caption = dialog.querySelector('p');
-    document.querySelectorAll('[data-project-link]').forEach(link => {
-      link.addEventListener('click', (event) => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        const title = link.querySelector('h3').textContent;
-        image.src = link.href;
-        image.alt = title;
-        caption.textContent = title;
-        dialog.showModal();
-      });
+  const isArabic = document.documentElement.matches(':lang(ar)');
+  const format = new Intl.NumberFormat(document.documentElement.lang);
+
+  for (const gallery of document.querySelectorAll('[data-project-gallery]')) {
+    const dialog = gallery.querySelector('[data-project-dialog]');
+    if (!(dialog instanceof HTMLDialogElement) || typeof dialog.showModal !== 'function') continue;
+    const grid = gallery.querySelector<HTMLElement>('[data-project-grid]');
+    const image = dialog.querySelector<HTMLImageElement>('[data-gallery-image]');
+    const caption = dialog.querySelector('[data-gallery-caption]');
+    const stage = dialog.querySelector<HTMLElement>('[data-gallery-stage]');
+    const count = dialog.querySelector('[data-gallery-count]');
+    const previous = stage?.querySelector<HTMLButtonElement>('[data-gallery-previous]');
+    const next = stage?.querySelector<HTMLButtonElement>('[data-gallery-next]');
+    if (!grid || !image || !caption || !stage || !count || !previous || !next) continue;
+    const previews = Array.from(stage.querySelectorAll<HTMLElement>('[data-gallery-offset]')).map(slot => ({
+      slot,
+      image: slot.querySelector('img'),
+      offset: Number(slot.dataset.galleryOffset),
+    }));
+    let photos: string[] = [];
+    let index = 0;
+
+    const wrapIndex = (position: number) => (position + photos.length) % photos.length;
+    const showPhoto = (position: number) => {
+      index = wrapIndex(position);
+      image.src = photos[index];
+      for (const preview of previews) {
+        const { slot, image, offset } = preview;
+        slot.hidden = Math.abs(offset) === 2 ? photos.length < 5 : photos.length < 2 || (photos.length === 2 && offset < 0);
+        if (image && !slot.hidden) image.src = photos[wrapIndex(index + offset)];
+      }
+      if (photos.length > 1) {
+        const current = format.format(index + 1);
+        const total = format.format(photos.length);
+        count.textContent = isArabic ? `الصورة ${current} من ${total}` : `Photo ${current} of ${total}`;
+      }
+    };
+
+    grid.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('[data-project-link]') : null;
+      if (!link) return;
+      event.preventDefault();
+      const title = link.querySelector('h3')?.textContent ?? '';
+      photos = link.dataset.projectPhotos ? JSON.parse(link.dataset.projectPhotos) : [link.href];
+      image.alt = title;
+      caption.textContent = title;
+      const multiple = photos.length > 1;
+      stage.toggleAttribute('data-multiple', multiple);
+      previous.hidden = !multiple;
+      next.hidden = !multiple;
+      count.hidden = !multiple;
+      showPhoto(0);
+      dialog.showModal();
+    });
+    previous.addEventListener('click', () => showPhoto(index - 1));
+    next.addEventListener('click', () => showPhoto(index + 1));
+    for (const { slot, offset } of previews) {
+      if (slot instanceof HTMLButtonElement) slot.addEventListener('click', () => showPhoto(index + offset));
+    }
+    dialog.addEventListener('keydown', (event) => {
+      if (photos.length < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      const nextKey = isArabic ? 'ArrowLeft' : 'ArrowRight';
+      showPhoto(index + (event.key === nextKey ? 1 : -1));
     });
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) dialog.close();
     });
   }
 </script>
+
+<style>
+  .project-photo-count { display: inline-block; margin-top: .35rem; color: var(--muted); font-size: .8rem; }
+  .project-media-portrait img { object-fit: contain; }
+  .project-gallery-stage[data-multiple] { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem; align-items: center; }
+
+  .project-gallery-arrow {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 2.2rem;
+    line-height: 1;
+  }
+
+  .project-gallery-arrow:hover { color: var(--cyan); }
+  .project-gallery-stage[data-multiple] .project-gallery-stack { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; }
+
+  .project-gallery-stage[data-multiple] .project-gallery-current {
+    grid-area: 1 / 3 / 2 / 11;
+    z-index: 2;
+    width: 100%;
+    height: auto;
+    max-height: min(56dvh, 31rem);
+    border: 5px solid white;
+    background: #142443;
+  }
+
+  .project-gallery-preview {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    height: 76%;
+    contain: size;
+    padding: 0;
+    border: 4px solid #d5dce6;
+    background: #142443;
+  }
+
+  .project-gallery-preview img { width: 100%; height: 100%; object-fit: cover; opacity: .75; }
+  button.project-gallery-preview:hover img, button.project-gallery-preview:focus-visible img { opacity: 1; }
+  .preview-start { grid-area: 1 / 2 / 2 / 6; }
+  .preview-end { grid-area: 1 / 8 / 2 / 12; }
+  .preview-far-start { grid-area: 1 / 1 / 2 / 6; }
+  .preview-far-end { grid-area: 1 / 8 / 2 / 13; }
+  .preview-far-start, .preview-far-end { z-index: 0; height: 63%; opacity: .6; }
+
+  @media (max-width: 520px) {
+    .project-gallery-stage[data-multiple] { grid-template-columns: 2rem minmax(0, 1fr) 2rem; }
+    .project-gallery-stage[data-multiple] .project-gallery-current { grid-column: 2 / 12; max-height: 48dvh; border-width: 3px; }
+    .project-gallery-preview { border-width: 2px; }
+    .preview-start { grid-column-start: 1; }
+    .preview-end { grid-column-end: 13; }
+    .preview-far-start, .preview-far-end { display: none; }
+  }
+</style>

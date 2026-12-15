@@ -39,7 +39,7 @@ const languages = [['en', 'English', englishPath], [arabicLanguage, 'العرب�
           <a href={`mailto:${company.email}`}><span aria-hidden="true">✉</span> <bdi dir="ltr">{company.email}</bdi></a>
         </div>
         <div class="topbar-options">
-          <a class="topbar-social" href={company.instagram}>{t('Instagram', 'إنستغرام')} <span aria-hidden="true">↗</span></a>
+          <a class="topbar-social" href={company.instagram} target="_blank" rel="noopener noreferrer">{t('Instagram', 'إنستغرام')} <span aria-hidden="true">↗</span></a>
           <nav class="language-switch" aria-label={t('Website language', 'لغة الموقع')}>
             {languages.map(([code, label, href]) => code === lang
               ? <span lang={code} aria-current="true">{label}</span>
@@ -77,7 +77,7 @@ const languages = [['en', 'English', englishPath], [arabicLanguage, 'العرب�
           <p>{t('Design, printing, and branding services.', 'خدمات التصميم والطباعة والهوية البصرية.')}</p>
         </div>
         <div><h2>{t('Explore', 'تصفّح الموقع')}</h2><ul>{navigation.slice(1).map(([name, href]) => <li><a href={href}>{name}</a></li>)}</ul></div>
-        <div><h2>{t('Contact', 'التواصل')}</h2><address>{address}</address><ul><li><a dir="ltr" href={`tel:${company.phoneLink}`}>{company.phone}</a></li><li><a dir="ltr" href={`mailto:${company.email}`}>{company.email}</a></li><li><a href={company.instagram}>{t('Instagram', 'إنستغرام')}</a></li></ul></div>
+        <div><h2>{t('Contact', 'التواصل')}</h2><address>{address}</address><ul><li><a dir="ltr" href={`tel:${company.phoneLink}`}>{company.phone}</a></li><li><a dir="ltr" href={`mailto:${company.email}`}>{company.email}</a></li><li><a href={company.instagram} target="_blank" rel="noopener noreferrer">{t('Instagram', 'إنستغرام')}</a></li></ul></div>
       </div>
       <div class="wrap footer-end">© {new Date().getUTCFullYear()} {companyName}</div>
     </footer>

@@ -17,7 +17,12 @@ const relatedProjects = projects.filter(project => project.category === service.
 const quoteUrl = link(`/contact-us/?service=${service.slug}#quote`);
 ---
 <SiteLayout title={service.name} description={service.summary}>
-  <Banner title={service.name} artwork={service.banner} artworkSize={service.bannerSize} />
+  {service.slug === 'digital-printing' ? (
+    <section aria-labelledby="page-title">
+      <h1 id="page-title" class="visually-hidden">{service.name}</h1>
+      <img class="printing-page-banner" src={media(t('banner-digital-printing-wide', 'banner-home'))} width={t(1680, 1800)} height={t(672, 720)} alt={t('Colourful ink artwork for large-format digital printing', 'تصميم بألوان زاهية للطباعة الرقمية كبيرة الحجم')} fetchpriority="high" />
+    </section>
+  ) : <Banner title={service.name} artwork={service.banner} artworkSize={service.bannerSize} />}
   <nav class="wrap breadcrumbs" aria-label={t('Breadcrumb', 'مسار التنقل')}><a href={link('/services/')}>{t('All Services', 'جميع الخدمات')}</a><span aria-hidden="true">/</span><span aria-current="page">{service.name}</span></nav>
   <Reasons />
   <section class="section service-detail"><div class="wrap split">
@@ -27,3 +32,7 @@ const quoteUrl = link(`/contact-us/?service=${service.slug}#quote`);
   {relatedProjects.length > 0 && <section class="section section-muted"><div class="wrap"><div class="section-heading heading-row"><h2>{t('Our Portfolio', 'معرض أعمالنا')}</h2><a class="text-link" href={link('/portfolio/')}>{t('View All Projects', 'شاهد جميع المشاريع')} <span aria-hidden="true">↗</span></a></div><ProjectGrid items={relatedProjects} /></div></section>}
   <QuoteBand href={quoteUrl} />
 </SiteLayout>
+
+<style>
+  .printing-page-banner { width: 100%; height: auto; }
+</style>
