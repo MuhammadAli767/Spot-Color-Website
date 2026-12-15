@@ -117,6 +117,7 @@ export const postTranslations = {
   },
   'vehicle-branding-checklist': {
     title: 'قائمة تجهيز أسطول المركبات للتغليف الإعلاني',
+    image: 'vehicle-graphics',
     category: 'تصميم وتغليف المركبات',
     summary: 'حدّد الرسالة الإعلانية والمركبات المطلوب تغليفها ومواعيد إتاحتها للتركيب.',
     sections: [

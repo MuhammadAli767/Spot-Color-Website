@@ -15,7 +15,11 @@ const clients = [
   <div class="wrap">
     <div class="section-heading clients-heading">
       <h2 id="clients-title">{t('Our Clients', 'عملاؤنا')}</h2>
-      <button class="motion-toggle" type="button" aria-label={t('Pause logo slider', 'إيقاف حركة الشعارات مؤقتاً')} aria-pressed="false" aria-controls="client-logos"></button>
+      <button class="motion-toggle" type="button" aria-controls="client-logos">
+        <span class="motion-icon" aria-hidden="true"></span>
+        <span class="pause-label">{t('Pause', 'إيقاف مؤقت')}</span>
+        <span class="play-label">{t('Play', 'تشغيل')}</span>
+      </button>
     </div>
     <div class="logo-viewport" id="client-logos">
       <div class="logo-track">
@@ -23,7 +27,7 @@ const clients = [
           <ul class:list={['logo-group', { 'logo-group-copy': duplicate }]} role="list" aria-hidden={duplicate ? 'true' : undefined}>
             {clients.map(([id, name, arabicName]) => (
               <li>
-                <img src={`/media/client-${id}.webp`} alt={duplicate ? '' : t(name, arabicName)} width="190" height="100" loading="lazy" decoding="async" />
+                <img src={`/media/client-${id}.webp`} alt={duplicate ? '' : t(name, arabicName)} width="180" height="180" loading="lazy" decoding="async" />
               </li>
             ))}
           </ul>
@@ -39,8 +43,7 @@ const clients = [
 
   if (slider && toggle) {
     toggle.addEventListener('click', () => {
-      const paused = slider.toggleAttribute('data-paused');
-      toggle.setAttribute('aria-pressed', String(paused));
+      slider.toggleAttribute('data-paused');
     });
     slider.setAttribute('data-ready', '');
   }
@@ -56,35 +59,46 @@ const clients = [
 
   .motion-toggle {
     display: none;
-    place-items: center;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
     flex-shrink: 0;
-    width: 44px;
-    height: 44px;
-    padding: 0;
+    min-height: 44px;
+    padding: .45rem .8rem;
     border: 1px solid var(--line);
-    border-radius: 50%;
+    border-radius: 99px;
     color: var(--navy);
     background: white;
+    font-size: .9rem;
+    font-weight: 700;
+    white-space: nowrap;
   }
 
   .motion-toggle:hover {
     background: #e9f0fb;
   }
 
-  .motion-toggle::before {
+  .motion-icon {
     width: 12px;
     height: 14px;
     border-inline: 3px solid currentColor;
-    content: '';
   }
 
-  .motion-toggle[aria-pressed='true']::before {
+  [data-paused] .motion-icon {
     width: 0;
     height: 0;
     border: solid transparent;
     border-width: 7px 0 7px 11px;
     border-left-color: currentColor;
-    translate: 1px;
+  }
+
+  .play-label,
+  [data-paused] .pause-label {
+    display: none;
+  }
+
+  [data-paused] .play-label {
+    display: inline;
   }
 
   .logo-group {
@@ -104,15 +118,15 @@ const clients = [
   }
 
   .logo-group img {
-    width: clamp(135px, 16vw, 190px);
-    height: clamp(78px, 9vw, 100px);
+    width: clamp(145px, 14vw, 180px);
+    height: auto;
     max-width: none;
     object-fit: contain;
   }
 
   @media (prefers-reduced-motion: no-preference) {
     [data-ready] .motion-toggle {
-      display: grid;
+      display: inline-flex;
     }
 
     [data-ready] .logo-viewport {
@@ -124,7 +138,7 @@ const clients = [
       display: flex;
       width: max-content;
       min-width: 200%;
-      animation: logo-scroll 32s linear infinite;
+      animation: logo-scroll 38s linear infinite;
     }
 
     [data-ready] .logo-group {
@@ -135,8 +149,7 @@ const clients = [
       padding-inline: calc(var(--logo-gap) / 2);
     }
 
-    [data-paused] .logo-track,
-    .logo-viewport:hover .logo-track {
+    [data-paused] .logo-track {
       animation-play-state: paused;
     }
 

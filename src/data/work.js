@@ -33,7 +33,7 @@ export const posts = [
     ],
   },
   {
-    slug: 'vehicle-branding-checklist', title: 'A checklist for branding your fleet', image: 'vehicle-graphics', category: 'Vehicle Graphics',
+    slug: 'vehicle-branding-checklist', title: 'A checklist for branding your fleet', image: 'blog-vehicle-branding-checklist', category: 'Vehicle Graphics',
     summary: 'Plan what the graphics need to say, how they fit each vehicle, and when the fleet can be wrapped.',
     sections: [
       ['List every vehicle', 'Note the make, model, and year of each vehicle, and take photos of its sides and rear. Differences in windows, panels, and door handles can affect how the same artwork fits across the fleet.'],
