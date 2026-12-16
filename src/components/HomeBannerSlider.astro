@@ -24,11 +24,19 @@ const slides = [firstSlide, ...artwork.map(([name, width, height, alt]) => ({
   src: media(name), width, height, alt, duration: 6000,
 }))];
 ---
-<div class="carousel-artwork" data-home-carousel role="group" aria-label={t('Featured banners', 'البنرات المميزة')}>
-  {slides.map(({ src, width, height, alt, duration }, index) => (
-    <img class="home-hero-banner" data-slide data-duration={duration} src={src} width={width} height={height} alt={alt}
-      hidden={index !== 0} fetchpriority={index === 0 ? 'high' : 'low'} />
-  ))}
+<div data-home-carousel role="group" aria-label={t('Featured banners', 'البنرات المميزة')}>
+  <div class="carousel-artwork">
+    {slides.map(({ src, width, height, alt, duration }, index) => (
+      <img class="home-hero-banner" data-slide data-duration={duration} src={src} width={width} height={height} alt={alt}
+        hidden={index !== 0} fetchpriority={index === 0 ? 'high' : 'low'} />
+    ))}
+  </div>
+  <div class="carousel-pagination" data-pagination role="group" aria-label={t('Choose a banner', 'اختر بنراً')} hidden>
+    {slides.map(({ alt }, index) => (
+      <button class="carousel-dot" data-dot type="button" aria-label={alt}
+        aria-current={index === 0 ? 'true' : undefined}></button>
+    ))}
+  </div>
 </div>
 
 <style>
@@ -37,6 +45,33 @@ const slides = [firstSlide, ...artwork.map(([name, width, height, alt]) => ({
     background: #091735;
   }
   .carousel-artwork img { height: 100%; object-fit: contain; }
+  .carousel-pagination {
+    display: flex;
+    justify-content: center;
+    background: #091735;
+  }
+  .carousel-dot {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #a4b5cd;
+  }
+  .carousel-dot::before {
+    width: 7px;
+    height: 7px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    content: '';
+  }
+  .carousel-dot:hover, .carousel-dot:focus-visible { color: #fff; }
+  .carousel-dot:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+  .carousel-dot[aria-current] { color: var(--cyan); }
+  .carousel-dot[aria-current]::before { background: currentColor; }
   @media (prefers-reduced-motion: no-preference) {
     .carousel-artwork img:not([hidden]) { animation: banner-fade-in 350ms ease-out; }
   }
@@ -46,23 +81,33 @@ const slides = [firstSlide, ...artwork.map(([name, width, height, alt]) => ({
 <script>
   const carousel = document.querySelector('[data-home-carousel]');
   const slides = Array.from(carousel?.querySelectorAll<HTMLImageElement>('[data-slide]') ?? []);
+  const dots = Array.from(carousel?.querySelectorAll<HTMLButtonElement>('[data-dot]') ?? []);
+  const pagination = carousel?.querySelector<HTMLElement>('[data-pagination]');
 
-  if (slides.length > 1) {
+  if (slides.length > 1 && pagination) {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let selected = 0;
     let timer: number | undefined;
 
+    function selectSlide(index: number) {
+      if (index !== selected) {
+        slides[selected].hidden = true;
+        dots[selected].removeAttribute('aria-current');
+        selected = index;
+        slides[selected].hidden = false;
+        dots[selected].setAttribute('aria-current', 'true');
+      }
+      schedule();
+    }
+
     function schedule() {
       window.clearTimeout(timer);
       if (motion.matches || document.hidden) return;
-      timer = window.setTimeout(() => {
-        slides[selected].hidden = true;
-        selected = (selected + 1) % slides.length;
-        slides[selected].hidden = false;
-        schedule();
-      }, Number(slides[selected].dataset.duration));
+      timer = window.setTimeout(() => selectSlide((selected + 1) % slides.length), Number(slides[selected].dataset.duration));
     }
 
+    dots.forEach((dot, index) => dot.addEventListener('click', () => selectSlide(index)));
+    pagination.hidden = false;
     motion.addEventListener('change', schedule);
     document.addEventListener('visibilitychange', schedule);
     schedule();

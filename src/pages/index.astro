@@ -17,11 +17,11 @@ const heroImage = media(isArabic ? 'banner-services' : 'banner-home-trust');
     <HomeBannerSlider heroImage={heroImage} />
     <div class="wrap home-hero-inner">
       <div class="home-hero-copy">
-        <p class="home-hero-tagline">{t('Your Brand, Your Color, Our Expertise', 'علامتك التجارية بألوانها، وخبرتنا في تنفيذها')}</p>
+        <p class="home-hero-tagline"><span>{t('Your Brand, Your Color,', 'علامتك التجارية بألوانها،')}</span> <span class="home-hero-tagline-accent">{t('Our Expertise', 'وخبرتنا في تنفيذها')}</span></p>
         <h1 id="page-title">{t('Printing, Signage & Exhibition Stands', 'الطباعة واللوحات الإعلانية وأجنحة المعارض')}</h1>
         <p class="home-hero-description">{t('Design, production, and installation for brands across the UAE.', 'خدمات التصميم والإنتاج والتركيب للشركات والعلامات التجارية في جميع أنحاء دولة الإمارات.')}</p>
       </div>
-      <div class="actions"><a class="button button-white" href={link('/contact-us/#quote')}>{quote} <span aria-hidden="true">↗</span></a><a class="button button-inverse-outline" href={link('/portfolio/')}>{t('View Our Work', 'شاهد أعمالنا')}</a></div>
+      <div class="actions"><a class="button button-primary" href={link('/contact-us/#quote')}>{quote} <span aria-hidden="true">↗</span></a><a class="button button-outline" href={link('/portfolio/')}>{t('View Our Work', 'شاهد أعمالنا')}</a></div>
     </div>
   </section>
   <section class="section section-services">
