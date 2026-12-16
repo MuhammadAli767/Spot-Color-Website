@@ -12,7 +12,8 @@ export function getStaticPaths() {
   return services.map(service => ({ params: { slug: service.slug }, props: { service } }));
 }
 const { service } = Astro.props;
-const { t, link, media } = getLocale(Astro.url);
+const { t, link, media, isArabic } = getLocale(Astro.url);
+const detailArtwork = isArabic ? undefined : service.detailArtwork;
 const relatedProjects = projects.filter(project => project.category === service.portfolio).slice(0, 3);
 const quoteUrl = link(`/contact-us/?service=${service.slug}#quote`);
 ---
@@ -20,13 +21,13 @@ const quoteUrl = link(`/contact-us/?service=${service.slug}#quote`);
   {service.slug === 'digital-printing' ? (
     <section aria-labelledby="page-title">
       <h1 id="page-title" class="visually-hidden">{service.name}</h1>
-      <img class="printing-page-banner" src={media(t('banner-digital-printing-wide', 'banner-home'))} width={t(1680, 1800)} height={t(672, 720)} alt={t('Colourful ink artwork for large-format digital printing', 'تصميم بألوان زاهية للطباعة الرقمية كبيرة الحجم')} fetchpriority="high" />
+      <img class="printing-page-banner" src={media(t('banner-digital-printing', 'banner-home'))} width={t(2200, 1800)} height={t(430, 720)} alt={t('Colourful ink artwork for large-format digital printing', 'تصميم بألوان زاهية للطباعة الرقمية كبيرة الحجم')} fetchpriority="high" />
     </section>
-  ) : <Banner title={service.name} artwork={service.banner} artworkSize={service.bannerSize} />}
+  ) : <Banner title={service.name} artwork={service.banner} artworkSize={detailArtwork?.bannerSize ?? service.bannerSize} />}
   <nav class="wrap breadcrumbs" aria-label={t('Breadcrumb', 'مسار التنقل')}><a href={link('/services/')}>{t('All Services', 'جميع الخدمات')}</a><span aria-hidden="true">/</span><span aria-current="page">{service.name}</span></nav>
   <Reasons />
-  <section class="section service-detail"><div class="wrap split">
-    <img class="feature-image" src={media(service.feature || service.image)} width="600" height={t(520, 600)} alt={t(`${service.name} artwork from Spotcolor`, `تصميم من سبوت كلر لخدمة ${service.name}`)} loading="lazy" />
+  <section class="section service-detail"><div class:list={['wrap split', { 'service-detail-artwork-end': detailArtwork }]}>
+    <img class="feature-image" src={media(detailArtwork?.feature || service.feature || service.image)} width="600" height={detailArtwork ? 600 : t(520, 600)} alt={t(`${service.name} artwork from Spotcolor`, `تصميم من سبوت كلر لخدمة ${service.name}`)} loading="lazy" />
     <div><h2>{service.name}</h2><p class="lead"><strong>{service.intro}</strong></p><p>{service.details}</p><ul class="offerings">{service.offerings.map(item => <li>{item}</li>)}</ul><a class="button button-primary" href={quoteUrl}>{t('Request a Quote', 'اطلب عرض سعر')} <span aria-hidden="true">↗</span></a></div>
   </div></section>
   {relatedProjects.length > 0 && <section class="section section-muted"><div class="wrap"><div class="section-heading heading-row"><h2>{t('Our Portfolio', 'معرض أعمالنا')}</h2><a class="text-link" href={link('/portfolio/')}>{t('View All Projects', 'شاهد جميع المشاريع')} <span aria-hidden="true">↗</span></a></div><ProjectGrid items={relatedProjects} /></div></section>}
@@ -35,4 +36,8 @@ const quoteUrl = link(`/contact-us/?service=${service.slug}#quote`);
 
 <style>
   .printing-page-banner { width: 100%; height: auto; }
+  @media (min-width: 721px) {
+    .service-detail-artwork-end { grid-template-columns: minmax(0, 1.07fr) minmax(0, .93fr); }
+    .service-detail-artwork-end .feature-image { order: 1; }
+  }
 </style>

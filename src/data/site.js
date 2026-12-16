@@ -9,9 +9,12 @@ export const company = {
   address: 'Misa Business Center, Iris Bay, Office 903, 9th Floor, Business Bay, Dubai, UAE',
 };
 
+const wideServiceBanner = [2200, 430];
+
 export const services = [
   {
     slug: 'digital-printing', name: 'Digital Printing', banner: 'digital-printing', image: 'digital-printing', feature: 'digital-printing-feature',
+    detailArtwork: { bannerSize: wideServiceBanner, feature: 'digital-printing' },
     summary: 'High-quality digital prints for banners, flyers, and marketing materials.',
     intro: 'Delivering precision, clarity, and vibrant color on every medium.',
     details: 'We manage the process from artwork preparation to final output. We help you choose materials, finishes, and sizes for the way your print will be used, from a short indoor promotion to a large outdoor display.',
@@ -20,6 +23,7 @@ export const services = [
   },
   {
     slug: 'exhibition-stands', name: 'Exhibition Stands', banner: 'exhibition-stands', image: 'exhibition-stands', feature: 'exhibition-stands-feature',
+    detailArtwork: { bannerSize: wideServiceBanner, feature: 'exhibition-stands-concept' },
     summary: 'Creative exhibition stand designs to showcase your brand at events.',
     intro: 'Designing and building spaces that engage and captivate audiences.',
     details: 'We take exhibition stands from concept to fabrication and installation. We plan the layout around visitor flow, product displays, and how your team will use the stand throughout the show.',
@@ -28,6 +32,7 @@ export const services = [
   },
   {
     slug: 'event-management', name: 'Event Management', banner: 'event-management', image: 'event-management', feature: 'event-management-feature', cardImage: 'event-management-card',
+    detailArtwork: { bannerSize: wideServiceBanner, feature: 'event-management-corporate' },
     summary: 'Professional event planning and execution for corporate and promotional events.',
     intro: 'Seamless organization that turns concepts into memorable experiences.',
     details: 'From the initial brief to event day, we bring the creative and production work together. That includes event branding, venue graphics, and coordination of the setup with your team.',
@@ -36,6 +41,7 @@ export const services = [
   },
   {
     slug: 'signage', name: '2D & 3D Signage', banner: 'signage', image: 'signage', feature: 'signage-feature', cardImage: 'signage-card',
+    detailArtwork: { bannerSize: wideServiceBanner },
     summary: 'Custom 2D and 3D signage to boost business visibility.',
     intro: 'Custom signage that commands attention and communicates identity.',
     details: 'We create signs for storefronts, offices, and venues. The design accounts for how far away people will read the sign, the installation surface, and the materials suited to the location.',
@@ -44,6 +50,7 @@ export const services = [
   },
   {
     slug: 'vehicle-graphics', name: 'Vehicle Graphics', banner: 'vehicle-graphics', image: 'vehicle-graphics', feature: 'vehicle-graphics-feature', cardImage: 'vehicle-graphics-card',
+    detailArtwork: { bannerSize: wideServiceBanner },
     summary: 'Eye-catching vehicle branding to turn your fleet into mobile ads.',
     intro: 'Mobile brand experiences with creativity in motion.',
     details: 'We fit artwork to the shape of each vehicle and plan around doors, seams, and windows so the brand reads clearly. The same design can be adapted across different vehicles in a fleet.',
@@ -52,6 +59,7 @@ export const services = [
   },
   {
     slug: 'branding-packaging', name: 'Branding & Packaging', banner: 'branding-packaging', image: 'branding-packaging', feature: 'branding-packaging-feature', cardImage: 'branding-packaging-card',
+    detailArtwork: { bannerSize: wideServiceBanner },
     summary: 'Complete branding and packaging designs that strengthen your brand.',
     intro: 'Thoughtful design that tells your brand story.',
     details: 'We bring your identity and packaging together through consistent typography, color, and imagery. We prepare artwork for production so the design carries through from the first mockup to the finished piece.',

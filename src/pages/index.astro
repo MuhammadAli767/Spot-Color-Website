@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ClientSlider from '../components/ClientSlider.astro';
+import HomeBannerSlider from '../components/HomeBannerSlider.astro';
 import ServiceGrid from '../components/ServiceGrid.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
 import Reasons from '../components/Reasons.astro';
@@ -13,7 +14,7 @@ const heroImage = media(isArabic ? 'banner-services' : 'banner-home-trust');
 ---
 <SiteLayout socialImage={heroImage} description={t('Spotcolor is a design, printing, and branding company offering exhibition stands, signage, vehicle graphics, and creative services.', 'سبوت كلر لخدمات التصميم. نقدّم خدمات الطباعة الرقمية واللوحات الإعلانية وتجهيز أجنحة المعارض وتغليف المركبات وتصميم الهوية البصرية.')}>
   <section class="home-hero" aria-labelledby="page-title">
-    <img class="home-hero-banner" src={heroImage} width={t(1622, 1800)} height={t(649, 720)} alt={t('Trusted by happy clients across the UAE', 'موثوق به من قبل عملاء سعداء في جميع أنحاء الإمارات')} fetchpriority="high" />
+    <HomeBannerSlider heroImage={heroImage} />
     <div class="wrap home-hero-inner">
       <div class="home-hero-copy">
         <p class="home-hero-tagline">{t('Your Brand, Your Color, Our Expertise', 'علامتك التجارية بألوانها، وخبرتنا في تنفيذها')}</p>

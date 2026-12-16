@@ -1,0 +1,133 @@
+---
+import { getLocale } from '../data/locales.js';
+
+const { t, media, isArabic } = getLocale(Astro.url);
+const { heroImage } = Astro.props;
+const firstSlide = {
+  src: heroImage,
+  width: t(1622, 1800),
+  height: t(649, 720),
+  alt: t('Trusted by happy clients across the UAE', 'خدمات سبوت كلر للتصميم والطباعة والإعلان'),
+  duration: 12000,
+};
+const artwork = isArabic ? [
+  ['banner-home', 1800, 720, 'الطباعة الرقمية كبيرة الحجم'],
+  ['banner-ai-generated-designs', 1800, 352, 'التصميم بالذكاء الاصطناعي'],
+  ['banner-exhibition-stands', 1800, 352, 'تصميم وتنفيذ أجنحة المعارض'],
+] : [
+  ['banner-digital-printing-wide', 1680, 672, 'Large-format digital printing'],
+  ['home-slide-generative-designs', 1680, 672, 'AI generative designs'],
+  ['banner-about', 1870, 820, 'Why brands choose Spot Color'],
+  ['home-slide-exhibition-stands', 1680, 723, 'Custom exhibition stands'],
+];
+const slides = [firstSlide, ...artwork.map(([name, width, height, alt]) => ({
+  src: media(name), width, height, alt, duration: 6000,
+}))];
+---
+<div data-home-carousel role="group" aria-label={t('Featured banners', 'البنرات المميزة')}>
+  <div class="carousel-artwork">
+    {slides.map(({ src, width, height, alt, duration }, index) => (
+      <img class="home-hero-banner" data-slide data-duration={duration} src={src} width={width} height={height} alt={alt}
+        hidden={index !== 0} fetchpriority={index === 0 ? 'high' : 'low'} />
+    ))}
+  </div>
+  <div class="carousel-controls" data-controls hidden>
+    {slides.map(({ src, width, height, alt }, index) => (
+      <button class="slide-button" type="button" data-slide-button aria-label={alt}
+        aria-current={index === 0 ? 'true' : undefined}>
+        <img src={src} width={width} height={height} alt="" decoding="async" fetchpriority="low" />
+      </button>
+    ))}
+  </div>
+</div>
+
+<style>
+  .carousel-artwork {
+    aspect-ratio: 1680 / 737;
+    background: #091735;
+  }
+  .carousel-artwork img { height: 100%; object-fit: contain; }
+  .carousel-controls {
+    display: flex;
+    justify-content: center;
+    gap: clamp(.3rem, 1vw, .75rem);
+    padding: .65rem var(--gutter);
+  }
+  .slide-button {
+    flex: 0 1 112px;
+    min-width: 0;
+    min-height: 34px;
+    aspect-ratio: 2.5;
+    padding: 2px;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    background: #091735;
+  }
+  .slide-button img { width: 100%; height: 100%; object-fit: contain; border-radius: 2px; }
+  .slide-button:hover { border-color: #ffffff90; }
+  .slide-button[aria-current] { border-color: var(--cyan); }
+  @media (prefers-reduced-motion: no-preference) {
+    .carousel-artwork img:not([hidden]) { animation: banner-fade-in 350ms ease-out; }
+  }
+  @keyframes banner-fade-in { from { opacity: .55; } to { opacity: 1; } }
+</style>
+
+<script>
+  const carousel = document.querySelector('[data-home-carousel]');
+  const slides = Array.from(carousel?.querySelectorAll<HTMLImageElement>('[data-slide]') ?? []);
+  const buttons = Array.from(carousel?.querySelectorAll<HTMLButtonElement>('[data-slide-button]') ?? []);
+  const controls = carousel?.querySelector<HTMLElement>('[data-controls]');
+
+  if (carousel && controls && slides.length > 1) {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let selected = 0;
+    let hovering = false;
+    let hasFocus = false;
+    let timer: number | undefined;
+
+    function showSlide(index: number) {
+      if (index === selected) return;
+      slides[selected].hidden = true;
+      buttons[selected].removeAttribute('aria-current');
+      selected = index;
+      slides[selected].hidden = false;
+      buttons[selected].setAttribute('aria-current', 'true');
+    }
+
+    function schedule() {
+      window.clearTimeout(timer);
+      if (motion.matches || document.hidden || hovering || hasFocus) return;
+      timer = window.setTimeout(() => {
+        showSlide((selected + 1) % slides.length);
+        schedule();
+      }, Number(slides[selected].dataset.duration));
+    }
+
+    buttons.forEach((button, index) => button.addEventListener('click', () => {
+      showSlide(index);
+      schedule();
+    }));
+    carousel.addEventListener('pointerenter', event => {
+      if ((event as PointerEvent).pointerType !== 'mouse') return;
+      hovering = true;
+      schedule();
+    });
+    carousel.addEventListener('pointerleave', () => {
+      hovering = false;
+      schedule();
+    });
+    controls.addEventListener('focusin', () => {
+      hasFocus = true;
+      schedule();
+    });
+    controls.addEventListener('focusout', event => {
+      if (event.relatedTarget instanceof Node && controls.contains(event.relatedTarget)) return;
+      hasFocus = false;
+      schedule();
+    });
+    motion.addEventListener('change', schedule);
+    document.addEventListener('visibilitychange', schedule);
+    controls.hidden = false;
+    schedule();
+  }
+</script>
