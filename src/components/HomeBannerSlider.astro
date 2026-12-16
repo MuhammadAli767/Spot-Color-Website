@@ -8,26 +8,27 @@ const firstSlide = {
   width: t(1622, 1800),
   height: t(649, 720),
   alt: t('Trusted by happy clients across the UAE', 'خدمات سبوت كلر للتصميم والطباعة والإعلان'),
+  alignment: undefined,
   duration: 12000,
 };
 const artwork = isArabic ? [
   ['banner-home', 1800, 720, 'الطباعة الرقمية كبيرة الحجم'],
-  ['banner-ai-generated-designs', 1800, 352, 'التصميم بالذكاء الاصطناعي'],
-  ['banner-exhibition-stands', 1800, 352, 'تصميم وتنفيذ أجنحة المعارض'],
+  ['banner-ai-generated-designs', 1800, 352, 'التصميم بالذكاء الاصطناعي', 'right'],
+  ['banner-exhibition-stands', 1800, 352, 'تصميم وتنفيذ أجنحة المعارض', 'left'],
 ] : [
   ['banner-digital-printing-wide', 1680, 672, 'Large-format digital printing'],
   ['home-slide-generative-designs', 1680, 672, 'AI generative designs'],
   ['banner-about', 1870, 820, 'Why brands choose Spot Color'],
   ['home-slide-exhibition-stands', 1680, 723, 'Custom exhibition stands'],
 ];
-const slides = [firstSlide, ...artwork.map(([name, width, height, alt]) => ({
-  src: media(name), width, height, alt, duration: 6000,
+const slides = [firstSlide, ...artwork.map(([name, width, height, alt, alignment]) => ({
+  src: media(name), width, height, alt, alignment, duration: 6000,
 }))];
 ---
 <div data-home-carousel role="group" aria-label={t('Featured banners', 'البنرات المميزة')}>
   <div class="carousel-artwork">
-    {slides.map(({ src, width, height, alt, duration }, index) => (
-      <img class="home-hero-banner" data-slide data-duration={duration} src={src} width={width} height={height} alt={alt}
+    {slides.map(({ src, width, height, alt, alignment, duration }, index) => (
+      <img class="home-hero-banner" data-slide data-alignment={alignment} data-duration={duration} src={src} width={width} height={height} alt={alt}
         hidden={index !== 0} fetchpriority={index === 0 ? 'high' : 'low'} />
     ))}
   </div>
@@ -41,10 +42,19 @@ const slides = [firstSlide, ...artwork.map(([name, width, height, alt]) => ({
 
 <style>
   .carousel-artwork {
-    aspect-ratio: 1680 / 737;
+    position: relative;
+    aspect-ratio: 49 / 20;
     background: #091735;
   }
-  .carousel-artwork img { height: 100%; object-fit: contain; }
+  .carousel-artwork img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .carousel-artwork [data-alignment='left'] { object-position: left center; }
+  .carousel-artwork [data-alignment='right'] { object-position: right center; }
   .carousel-pagination {
     display: flex;
     justify-content: center;
